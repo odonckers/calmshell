@@ -1,0 +1,85 @@
+<!-- title: Start · file: start.md · icon: page · summary: Install Calmshell, load the two faces, lay out the shell and start the keys. -->
+      <article class="reading docs">
+        <header>
+          <p class="eyebrow">~/start/</p>
+          <h1>Start</h1>
+          <p class="summary">Install the package, load the faces, build the rail, the corner and the command line, then write pages. Every page hangs off the shell, so build it first.</p>
+        </header>
+
+        <section data-file="install.md">
+          <h2 id="install">Install</h2>
+          <p>Calmshell installs from GitHub. It has no runtime dependencies; the faces and the link-preview renderer are optional peers.</p>
+          <pre><code>npm install github:odonckers/calmshell
+npm install @fontsource-variable/inter @fontsource/commit-mono</code></pre>
+          <p>Without npm, copy <code>css/</code> and <code>js/</code> into your site. Nothing needs a build.</p>
+        </section>
+
+        <section data-file="load.md">
+          <h2 id="load">Load the CSS and the faces</h2>
+          <p>With a bundler (Vite, Astro, webpack), import the stylesheet and the font file:</p>
+          <pre><code>import "calmshell";               // css/calmshell.css
+import "calmshell/css/fonts.css"; // Inter Variable with optical sizes, Commit Mono 400 and 700</code></pre>
+          <p>Without one, link them:</p>
+          <pre><code>&lt;link rel="stylesheet" href="/calmshell/css/calmshell.css"&gt;</code></pre>
+          <p>and serve the faces yourself. Keep Inter's optical-size axis (<code>opsz.css</code> in Fontsource): it tightens the display sizes the way Apple's display face does.</p>
+          <p>All of Calmshell sits in cascade layers named <code>calmshell.*</code>. Your own CSS, outside a layer, always wins, so override a token or a component without raising specificity.</p>
+        </section>
+
+        <section data-file="skeleton.md">
+          <h2 id="skeleton">The page skeleton</h2>
+          <p>A skip link, the rail, the main column, the close. The corner and the command line are added by the shell when the page has none, so the page still reads and every link works with scripting off.</p>
+          <pre><code>&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;script&gt;document.documentElement.classList.add("js");&lt;/script&gt;
+  …
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;a class="skip" href="#main"&gt;Skip to main content&lt;/a&gt;
+  &lt;nav class="rail" id="rail" aria-label="Main"&gt;
+    &lt;a class="rail-name" href="/"&gt;&lt;img src="/me.jpg" alt="" width="160" height="160"&gt;&lt;span&gt;your name&lt;/span&gt;&lt;/a&gt;
+    &lt;ul&gt;
+      &lt;li&gt;&lt;a href="/journal/" aria-current="page"&gt;&lt;span class="icon"&gt;…svg…&lt;/span&gt;&lt;span&gt;journal&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/nav&gt;
+  &lt;main id="main" tabindex="-1" data-file="README.md"&gt;
+    &lt;section class="hero" data-file="README.md"&gt;…&lt;/section&gt;
+    &lt;div class="bands"&gt;
+      &lt;section class="section screen" data-file="work.md"&gt;&lt;div class="wrap"&gt;…&lt;/div&gt;&lt;/section&gt;
+    &lt;/div&gt;
+  &lt;/main&gt;
+  &lt;footer class="quit" data-file=":q"&gt;…&lt;/footer&gt;
+  &lt;script type="module"&gt;
+    import { startShell } from "/calmshell/js/shell.js";
+    startShell({ targets: { home: "/", journal: "/journal/" } });
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+          <ul>
+            <li><code>data-file</code> names each section. The shell moves between them with <kbd>j</kbd> and <kbd>k</kbd>, and the screen reader status names the one under the reader.</li>
+            <li>The <code>js</code> class lets the phone menu hide the rail only once the script that opens it has run.</li>
+            <li>Targets are the names the command line opens with <code>:name</code> or <code>:e name</code>. You can also put them in a <code>&lt;script type="application/json" id="targets"&gt;</code> block, which suits a static site generator.</li>
+          </ul>
+        </section>
+
+        <section data-file="frameworks.md">
+          <h2 id="frameworks">In a framework</h2>
+          <p>Calmshell is plain HTML classes and one module, so it works in any framework that renders HTML. Call <code>startShell()</code> once on the client after the first render. If your router swaps pages without a reload, call <code>shell.destroy()</code> before starting a new one.</p>
+          <pre><code>// Astro: src/layouts/Base.astro
+---
+import "calmshell";
+import "calmshell/css/fonts.css";
+---
+&lt;script&gt;
+  import { startShell } from "calmshell/shell";
+  startShell();
+&lt;/script&gt;</code></pre>
+        </section>
+
+        <section data-file="next.md">
+          <h2 id="next">Next</h2>
+          <div class="pager">
+            <a href="./"><span class="dir">‹ back</span><span class="title">Home</span></a>
+            <a class="next" href="tokens.html"><span class="dir">next ›</span><span class="title">Tokens</span></a>
+          </div>
+        </section>
+      </article>

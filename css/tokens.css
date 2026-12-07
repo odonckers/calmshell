@@ -1,0 +1,121 @@
+/* Calmshell tokens. Every component reads these and nothing else.
+   Colours come from a pair of terminal themes: Newsprint Fog by day and Charcoal Atelier by night
+   (Rex terminal, sRGB). To use your own pair, map their roles onto the colour tokens
+   (docs/theming.md, or `npx calmshell-theme`), then run `npm run check:contrast`. */
+@layer calmshell.tokens {
+  :root {
+    color-scheme: light dark;
+
+    /* Grounds */
+    --color-paper: light-dark(#f2f2f0, #161616); /* page ground: theme background */
+    --color-paper-2: light-dark(#e8e8e6, #1d1d1d); /* alternate section band: theme sidebar */
+    --color-tile: light-dark(#e8e8e6, #262626); /* tile fill: theme raised surface */
+    --color-tile-band: light-dark(#f7f7f5, #262626); /* tile fill on a band */
+    --color-tile-2: light-dark(#e3e3e1, #2a2a2a); /* tile hover: theme border or control on overlay */
+
+    /* Inks */
+    --color-ink: light-dark(#333331, #d6d2cc); /* text: theme foreground */
+    --color-ink-2: light-dark(#4f4f4d, #b5b1ab); /* lead paragraphs */
+    --color-ink-3: light-dark(#656563, #93908c); /* meta and eyebrows: theme secondary text, nudged to 4.5:1 on hover tiles */
+    --color-rule: light-dark(#cdcdcb, #4b4a48); /* strong borders: theme border-strong */
+    --color-hair: light-dark(rgb(51 51 49 / 0.087), rgb(214 210 204 / 0.072)); /* hairlines and hover fills */
+
+    /* The one accent */
+    --color-accent: light-dark(#b13e2c, #ea6947); /* links, nudged to 4.5:1 on hover tiles */
+    --color-action: light-dark(#b3402e, #e05d3a); /* filled button and the cursor: theme cursor */
+    --color-action-hover: light-dark(#9c3727, #ea6947);
+    --color-action-ink: light-dark(#fdfdfb, #161616); /* text on the action colour */
+    --color-focus: light-dark(#b3402e, #e05d3a);
+    --color-select: light-dark(#ddddd6, #3a3835); /* text selection: theme selection */
+
+    /* Lit tiles (a gate, a signoff): a wash of the accent with the page's own inks */
+    --color-field: light-dark(#ecdcd6, #2e211d);
+    --color-field-ink: var(--color-ink);
+    --color-field-ink-2: var(--color-ink-2);
+
+    /* The deep ground: dark in both schemes, like the base of a device */
+    --color-deep: light-dark(#1d1d1d, #2a2a2a);
+    --color-deep-2: light-dark(#262626, #2f2f2f);
+    --color-deep-ink: #d6d2cc;
+    --color-deep-ink-2: #b5b1ab;
+    --color-deep-ink-3: #9a9793;
+    --color-deep-accent: #f06f4d;
+
+    /* Glass and sheets */
+    --color-glass: light-dark(rgb(242 242 240 / 0.8), rgb(22 22 22 / 0.8)); /* rail and corner, with a 20px blur */
+    --color-sheet: light-dark(rgb(247 247 245 / 0.95), rgb(38 38 38 / 0.95)); /* command line, menus, dialogs */
+    --glass-blur: saturate(1.8) blur(20px);
+    --shadow-float: rgb(22 22 22 / 0.2);
+    --shadow-lift: rgb(22 22 22 / 0.25);
+    --edge: 0 0 0 1px var(--color-hair); /* a hairline drawn as a shadow, where two tiles touch */
+    --float: var(--edge), 0 10px 30px -12px var(--shadow-float);
+    --lift: var(--edge), 0 30px 80px var(--shadow-lift);
+
+    /* Feedback, kept quiet: an ink and a wash for each, never a second accent */
+    --color-ok: light-dark(#3f6b3a, #8fbf86);
+    --color-ok-wash: light-dark(#dde6d8, #1f2a1d);
+    --color-warn: light-dark(#7a5a00, #e0b84c);
+    --color-warn-wash: light-dark(#ece3cc, #2b2618);
+    --color-danger: light-dark(#a3332a, #ef7d6a);
+    --color-danger-wash: light-dark(#efd9d5, #331d1a);
+
+    /* Diagram skin, so drawn diagrams follow light and dark (docs/diagrams.md) */
+    --d-paper: var(--color-paper);
+    --d-paper-2: var(--color-tile);
+    --d-ink: var(--color-ink);
+    --d-ink-strong: light-dark(#222222, #efece7);
+    --d-muted: var(--color-ink-2);
+    --d-soft: var(--color-ink-3);
+    --d-rule: var(--color-rule);
+    --d-accent: var(--color-action);
+    --d-accent-tint: light-dark(rgb(179 64 46 / 0.121), rgb(230 101 67 / 0.136));
+    --d-link: var(--color-accent);
+
+    /* Type: one sans, one mono */
+    --font-sans: "Inter Variable", "Inter", system-ui, -apple-system, sans-serif;
+    --font-mono: "Commit Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --font-display: var(--font-sans);
+    --font-body: var(--font-sans);
+
+    --text-xs: 0.75rem;
+    --text-sm: 0.875rem;
+    --text-body: 1.0625rem;
+    --text-lead: clamp(1.1875rem, 1.05rem + 0.5vw, 1.3125rem);
+    --text-h3: 1.5rem;
+    --text-h2: clamp(2.25rem, 1.5rem + 2.6vw, 3.5rem);
+    --text-h1: clamp(2.75rem, 1.4rem + 4.4vw, 4.5rem);
+    --text-display: clamp(2.75rem, 1.2rem + 5.4vw, 5.5rem);
+
+    /* Space */
+    --space-2xs: 0.25rem;
+    --space-xs: 0.5rem;
+    --space-sm: 0.75rem;
+    --space-md: 1rem;
+    --space-lg: 1.5rem;
+    --space-xl: 2.5rem;
+    --space-2xl: 4rem;
+    --space-3xl: 6.5rem;
+    --space-4xl: 9rem;
+
+    /* Layout */
+    --wrap: 64rem; /* the column */
+    --measure: 42rem; /* a reading column */
+    --measure-wide: 46rem; /* a write-up, with room for pictures */
+    --gutter: clamp(1.25rem, 4vw, 2.5rem);
+    --rail-w: 10.5rem;
+    --tap: 2.75rem; /* the smallest target a finger gets */
+
+    /* Radius */
+    --radius-sm: 6px; /* keys, inline code */
+    --radius: 10px; /* fields, code, small boxes */
+    --radius-lg: 18px; /* tiles */
+    --radius-pill: 980px; /* buttons, the corner capsule */
+
+    /* Motion */
+    --ease: cubic-bezier(0.4, 0, 0.6, 1); /* state changes */
+    --ease-out: cubic-bezier(0.28, 0.11, 0.32, 1); /* things that arrive */
+    --dur-micro: 150ms;
+    --dur-short: 320ms;
+    --dur-long: 600ms;
+  }
+}

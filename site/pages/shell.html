@@ -1,0 +1,95 @@
+<!-- title: Shell · file: shell.md · icon: notebook · summary: The rail, the corner, the command line and the keys, and the startShell API that runs them. -->
+      <article class="reading docs">
+        <header>
+          <p class="eyebrow">~/shell/</p>
+          <h1>Shell</h1>
+          <p class="summary">The parts every page hangs off. The rail holds the pages, the corner shows how far down you are, and the command line opens anything by name.</p>
+        </header>
+
+        <section data-file="rail.md">
+          <h2 id="rail">The rail</h2>
+          <p>A glass panel, 10.5rem wide, fixed 1.5rem from the left edge and centred top to bottom. Top to bottom: the owner's photo, shown whole and square; the name in mono with an accent underscore; the pages with 16px icons; the off-site links as marks after a hairline. Mark the current page with <code>aria-current="page"</code>.</p>
+          <p>Below 60rem the rail hides behind a menu button in the corner and opens above it as a sheet. The home link leaves the rail and sits in the page flow as <code>.me</code>, above the first heading.</p>
+          <div class="example">
+            <nav class="rail" aria-label="Example">
+              <a class="rail-name" href="#rail"><img src="favicon.svg" alt="" width="160" height="160"><span>calmshell</span></a>
+              <ul>
+                <li><a href="#rail" aria-current="page">{{icon:notebook}}<span>journal</span></a></li>
+                <li><a href="#rail">{{icon:clock}}<span>now</span></a></li>
+                <li><a href="#rail">{{icon:tiles}}<span>projects</span></a></li>
+              </ul>
+            </nav>
+          </div><!-- /example -->
+        </section>
+
+        <section data-file="corner.md">
+          <h2 id="corner">The corner</h2>
+          <p>A glass capsule in the bottom-left corner. It shows <code>Top</code>, <code>Bot</code> or a percentage, and holds a round <kbd>:</kbd> button that opens the command line. Messages from the command line rise above it. The shell adds it when the page has none.</p>
+          <div class="example">
+            <div class="corner">
+              <div class="statusline"><span class="msg">E492: Not an editor command: wq!</span><span class="pct">42%</span><button type="button" aria-label="Open the command line"><kbd>:</kbd></button></div>
+            </div>
+          </div><!-- /example -->
+        </section>
+
+        <section data-file="cmdline.md">
+          <h2 id="cmdline">The command line</h2>
+          <p>A Spotlight-style panel 18% down the screen. It has a <kbd>:</kbd> prompt, matches under the input, Tab completion and a line of hints. Arrows pick a match; Enter runs it; Escape closes.</p>
+          <div class="example">
+            <div class="cmdline">
+              <form><label for="demo-cmd">:</label><input id="demo-cmd" value="e to" autocomplete="off"></form>
+              <ul class="matches" role="listbox" aria-label="Matches"><li role="option" aria-selected="true">e tokens <span>tokens.html</span></li><li role="option" aria-selected="false">e tools <span>tools.html</span></li></ul>
+              <p class="complete">Try <code>help</code>, <code>e tokens</code> or <code>q</code>. Tab completes.</p>
+            </div>
+          </div><!-- /example -->
+        </section>
+
+        <section data-file="commands.md">
+          <h2 id="commands">Built-in commands</h2>
+          <table class="keys">
+            <tbody>
+              <tr><th><code>:name</code>, <code>:e name</code></th><td>Open a target. A prefix is enough.</td></tr>
+              <tr><th><code>:help</code>, <kbd>?</kbd></th><td>Scroll to <code>#keys</code>, or open the <code>help</code> target.</td></tr>
+              <tr><th><code>:theme light|dark|auto</code></th><td>Set the scheme and save it. <code>:set background=dark</code> works too.</td></tr>
+              <tr><th><code>:top</code>, <code>:0</code>, <code>:$</code></th><td>Top and bottom of the page.</td></tr>
+              <tr><th><code>:w</code>, <code>:q</code></th><td>A reply. Set your own with <code>quit</code>.</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section data-file="api.md">
+          <h2 id="api">startShell(options)</h2>
+          <pre><code>import { startShell } from "calmshell/shell";
+
+const shell = startShell({
+  targets: { home: "/", journal: "/journal/", redline: "/projects/redline/" },
+  commands: {
+    // Return a string to show it above the corner.
+    w: () =&gt; "Nothing to write. It’s all Markdown in the repo.",
+    rss: (arg, shell) =&gt; shell.go("/rss.xml"),
+  },
+  hints: ["help", "e journal", "q"],
+  quit: "You can’t quit a web page. Go talk to someone.",
+  sections: "[data-file]",
+  help: "#keys",
+});
+
+shell.say("Saved.");   // a message above the corner
+shell.run("e journal");
+shell.destroy();       // remove every listener</code></pre>
+          <div class="table-scroll">
+            <table class="table">
+              <thead><tr><th>Option</th><th>Default</th><th>What it does</th></tr></thead>
+              <tbody>
+                <tr><td class="mono">targets</td><td class="mono">#targets JSON</td><td>Names to URLs, opened with <code>:name</code> or <code>:e name</code>.</td></tr>
+                <tr><td class="mono">commands</td><td class="mono">{}</td><td>Your own commands. They run before the built-ins, so they can replace one.</td></tr>
+                <tr><td class="mono">hints</td><td class="mono">help, e …, q</td><td>The tips under the input.</td></tr>
+                <tr><td class="mono">quit</td><td class="mono">close the laptop</td><td>What <code>:q</code> says.</td></tr>
+                <tr><td class="mono">sections</td><td class="mono">[data-file]</td><td>What <kbd>j</kbd> and <kbd>k</kbd> move between.</td></tr>
+                <tr><td class="mono">help</td><td class="mono">#keys</td><td>Where <code>:help</code> scrolls.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>The keys never fire while focus is in a field, a dialog is open, or a modifier is held, except <kbd>⌘</kbd><kbd>K</kbd> and <kbd>Ctrl</kbd><kbd>K</kbd>.</p>
+        </section>
+      </article>

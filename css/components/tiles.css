@@ -1,0 +1,133 @@
+/* Tiles: the one surface. A fill and a large radius, no border. Grey on paper, light on a band.
+   Cards, sheets, grouped lists, numbered tiles, steps, the pager, keys and tables all share it. */
+@layer calmshell.components {
+  .tile, .card, .sheet, .list, .numbered > li, .steps > li, .pager a, .keys, .table, .callout, .diagram {
+    border-radius: var(--radius-lg);
+    background: var(--tile, var(--color-tile));
+  }
+  .tile { padding: var(--space-lg); }
+  .tile > * + * { margin-block-start: var(--space-xs); }
+  .tile h3 { font-size: 1.3125rem; }
+  .tile p { color: var(--color-ink-2); }
+
+  /* Cards: a grid of tiles with an optional cover, the whole tile a link. */
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: var(--space-md); list-style: none; }
+  .cards.lead { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cards.lead > :first-child { grid-column: span 2; grid-row: span 2; }
+  .cards.lead > :first-child h3 { font-size: 1.75rem; }
+  @media (max-width: 56rem) { .cards.lead { grid-template-columns: minmax(0, 1fr); } .cards.lead > :first-child { grid-column: auto; grid-row: auto; } }
+  .card { position: relative; display: flex; flex-direction: column; overflow: hidden; transition: background-color var(--dur-short) var(--ease); }
+  .card:has(a:hover) { background: var(--color-tile-2); }
+  .card .cover { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: top center; }
+  .card .body { display: flex; flex: 1; flex-direction: column; gap: var(--space-xs); padding: var(--space-lg); }
+  .card h3 { font-size: 1.3125rem; line-height: 1.2; }
+  .card h3 a { color: inherit; text-decoration: none; }
+  .card h3 a::after { content: ""; position: absolute; inset: 0; }
+  .card h3 a:focus-visible { outline: none; }
+  .card:has(h3 a:focus-visible) { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+  .card .summary { color: var(--color-ink-2); font-size: var(--text-sm); }
+  .card .meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2xs) var(--space-sm); }
+  .card .foot { margin-block-start: auto; padding-block-start: var(--space-xs); }
+
+  /* Sheets on a bench: a six-column grid, each sheet two columns wide; .wide takes three. */
+  .bench { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-md); }
+  .sheet { position: relative; grid-column: span 2; display: flex; flex-direction: column; gap: var(--space-xs); padding: var(--space-lg); overflow: hidden; transition: background-color var(--dur-short) var(--ease); }
+  .sheet.wide { grid-column: span 3; }
+  .sheet.full { grid-column: span 6; }
+  .sheet:has(:is(h3, h4) a:hover) { background: var(--color-tile-2); }
+  .sheet :is(h3, h4) a { color: inherit; text-decoration: none; }
+  .sheet :is(h3, h4) a::after { content: ""; position: absolute; inset: 0; }
+  .sheet .about { color: var(--color-ink-2); }
+  .sheet .links { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: var(--space-md); margin-block-start: auto; padding-block-start: var(--space-xs); font-size: var(--text-sm); }
+  .sheet .links a { display: inline-block; padding-block: var(--space-2xs); }
+  .sheet .links a::after { content: " ›"; }
+  .sheet .thumb { display: block; inline-size: calc(100% + 2 * var(--space-lg)); max-inline-size: none; block-size: auto; aspect-ratio: 16 / 9; margin: calc(-1 * var(--space-lg)) calc(-1 * var(--space-lg)) var(--space-sm); object-fit: cover; object-position: top left; }
+  @media (max-width: 60rem) { .sheet, .sheet.wide { grid-column: span 3; } }
+  @media (max-width: 40rem) { .sheet, .sheet.wide { grid-column: span 6; } }
+
+  /* The deep ground: a tile set dark in both schemes, like the base of a device. */
+  .deep { --color-ink-2: var(--color-deep-ink-2); --color-ink-3: var(--color-deep-ink-3); --color-accent: var(--color-deep-accent); background: var(--color-deep); color: var(--color-deep-ink); }
+  .deep:has(:is(h3, h4) a:hover) { background: var(--color-deep-2); }
+
+  /* Grouped lists: rows in one tile, hairlines between, a chevron at the end of each link. */
+  .list { overflow: hidden; list-style: none; }
+  .list > li + li { box-shadow: inset 0 1px 0 var(--color-hair); }
+  .list > li > :is(a, .row) { position: relative; display: grid; gap: var(--space-2xs) var(--space-xl); padding: var(--space-lg); color: inherit; text-decoration: none; }
+  .list > li > a { padding-inline-end: calc(var(--space-lg) + 1.5rem); transition: background-color var(--dur-short) var(--ease); }
+  .list > li > a::after { content: "›"; position: absolute; inset-inline-end: var(--space-lg); inset-block-start: 50%; translate: 0 -50%; font-size: 1.5rem; line-height: 1; color: var(--color-ink-3); transition: translate var(--dur-short) var(--ease); }
+  .list > li > a:hover { background: var(--color-tile-2); }
+  .list > li > a:hover::after { translate: 3px -50%; }
+  .list.split > li > :is(a, .row) { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: baseline; }
+  .list h3 { font-size: 1.25rem; }
+  .list p { color: var(--color-ink-2); font-size: var(--text-sm); }
+  @media (max-width: 48rem) { .list.split > li > :is(a, .row) { grid-template-columns: minmax(0, 1fr); } }
+
+  /* Numbered tiles: 01, 02, 03, like lines in a file. Three across, or two with .two. */
+  .numbered { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-md); list-style: none; counter-reset: cs-n; }
+  .numbered.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .numbered > li { counter-increment: cs-n; display: flex; flex-direction: column; gap: var(--space-sm); padding: var(--space-xl) var(--space-lg); }
+  .numbered > li::before { content: counter(cs-n, decimal-leading-zero); font: 400 var(--text-sm) / 1 var(--font-mono); color: var(--color-ink-3); }
+  .numbered p { color: var(--color-ink-2); }
+  @media (max-width: 56rem) { .numbered, .numbered.two { grid-template-columns: minmax(0, 1fr); } }
+
+  /* Steps: a run of tiles joined by a drawn pipe. .gate lights the step that waits on a person. */
+  .steps { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--space-lg); list-style: none; counter-reset: cs-step; }
+  .steps > li { position: relative; counter-increment: cs-step; display: flex; flex-direction: column; gap: var(--space-2xs); padding: var(--space-lg) var(--space-md); }
+  .steps > li::before { content: "[" counter(cs-step) "]"; margin-block-end: var(--space-sm); font: 400 var(--text-sm) / 1 var(--font-mono); color: var(--color-ink-3); }
+  .steps > li + li::after { content: "─›"; position: absolute; inset-inline-start: calc(-1 * var(--space-lg)); inset-block-start: 50%; inline-size: var(--space-lg); translate: 0 -50%; text-align: center; font: 400 var(--text-sm) / 1 var(--font-mono); color: var(--color-ink-3); }
+  .steps b { font-size: 1.1875rem; font-weight: 600; letter-spacing: -0.015em; }
+  .steps span { font-size: var(--text-sm); color: var(--color-ink-2); }
+  .steps > .gate { background: var(--color-field); color: var(--color-field-ink); }
+  .steps > .gate::before, .steps > .gate span { color: var(--color-field-ink-2); }
+  @media (max-width: 56rem) {
+    .steps { grid-auto-flow: row; gap: var(--space-md); }
+    .steps > li { flex-direction: row; flex-wrap: wrap; align-items: baseline; column-gap: var(--space-md); }
+    .steps > li::before { margin: 0; }
+    .steps > li + li::after { content: "│"; inset-inline-start: var(--space-lg); inset-block-start: calc(-1 * var(--space-md)); inline-size: auto; block-size: var(--space-md); translate: none; line-height: var(--space-md); }
+  }
+
+  /* A callout: a lit tile with a mono label. .ok, .warn and .danger swap the wash. */
+  .callout { padding: var(--space-lg); background: var(--color-field); color: var(--color-field-ink); }
+  .callout > :first-child:is(h2, h3, h4, .label) { font: 400 var(--text-sm) / 1.4 var(--font-mono); letter-spacing: 0; color: var(--color-field-ink-2); }
+  .callout > * + * { margin-block-start: var(--space-xs); }
+  .callout.ok { background: var(--color-ok-wash); }
+  .callout.warn { background: var(--color-warn-wash); }
+  .callout.danger { background: var(--color-danger-wash); }
+  .callout:is(.ok, .warn, .danger) > :first-child:is(h2, h3, h4, .label) { color: var(--color-ink); }
+
+  /* Back and forward: two tiles, the way on always in the right half. */
+  .pager { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); }
+  .pager a { --tile: var(--color-tile); display: flex; flex-direction: column; gap: var(--space-2xs); padding: var(--space-md) var(--space-lg); color: inherit; text-decoration: none; transition: background-color var(--dur-short) var(--ease); }
+  .pager a:hover { background: var(--color-tile-2); }
+  .pager .next { grid-column: 2; text-align: end; }
+  .pager .dir { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-ink-3); }
+  .pager .title { font-weight: 600; line-height: 1.3; text-wrap: balance; }
+  @media (max-width: 40rem) { .pager { grid-template-columns: minmax(0, 1fr); } .pager .next { grid-column: auto; text-align: start; } }
+
+  /* Keys and tables: rows in one tile, hairlines between. */
+  .keys, .table { inline-size: 100%; border-collapse: collapse; overflow: hidden; font-size: var(--text-sm); }
+  :is(.keys, .table) :is(th, td) { padding: var(--space-sm) var(--space-lg); text-align: start; vertical-align: baseline; color: var(--color-ink-2); }
+  :is(.keys, .table) tr + tr :is(th, td), .table tbody tr:first-child :is(th, td) { box-shadow: inset 0 1px 0 var(--color-hair); }
+  .keys th { inline-size: 1%; font-weight: 400; white-space: nowrap; }
+  .table thead th { font: 400 var(--text-xs) / 1.4 var(--font-mono); color: var(--color-ink-3); }
+  .table td { color: var(--color-ink); }
+  .table .num { text-align: end; font-variant-numeric: tabular-nums; }
+  .table-scroll { overflow-x: auto; border-radius: var(--radius-lg); }
+
+  /* A drawn diagram or a chart, on its own tile. */
+  .diagram { margin: var(--space-xl) 0; padding: var(--space-lg); overflow-x: auto; text-align: center; }
+  .diagram svg { max-inline-size: 100%; block-size: auto; }
+  .diagram.drawn { padding: var(--space-md); background: var(--color-paper); box-shadow: var(--edge); text-align: start; }
+  .diagram.drawn svg { display: block; inline-size: 100%; max-inline-size: none; }
+
+  /* A photo or avatar: square, small radius, a hairline edge. */
+  .avatar { display: block; inline-size: var(--size, 4rem); block-size: var(--size, 4rem); border-radius: var(--radius); box-shadow: var(--edge); object-fit: cover; }
+
+  /* Disclosure: a summary row with a chevron that turns. */
+  details.disclosure { border-radius: var(--radius-lg); background: var(--tile, var(--color-tile)); }
+  details.disclosure > summary { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); min-block-size: var(--tap); padding: var(--space-sm) var(--space-lg); font-weight: 600; cursor: pointer; list-style: none; }
+  details.disclosure > summary::-webkit-details-marker { display: none; }
+  details.disclosure > summary::after { content: "›"; font-size: 1.5rem; line-height: 1; color: var(--color-ink-3); transition: rotate var(--dur-short) var(--ease); }
+  details.disclosure[open] > summary::after { rotate: 90deg; }
+  details.disclosure > :not(summary) { padding: 0 var(--space-lg) var(--space-lg); color: var(--color-ink-2); }
+}

@@ -1,0 +1,52 @@
+/* Forms: fields are small boxes, 10px radius, filled like a tile with a hairline edge.
+   A field sits in a .field with its label above and its help or error below. */
+@layer calmshell.components {
+  .field { display: grid; gap: var(--space-2xs); }
+  .field > label, .field > .label { font-size: var(--text-sm); font-weight: 600; }
+  .field .help { font-size: var(--text-sm); color: var(--color-ink-3); }
+  .field .error { font-size: var(--text-sm); color: var(--color-danger); }
+  .field .error::before { content: "E: "; font-family: var(--font-mono); }
+  .form { display: grid; gap: var(--space-lg); max-inline-size: 32rem; }
+
+  .input, .textarea, .select {
+    inline-size: 100%;
+    min-block-size: var(--tap);
+    padding: var(--space-xs) var(--space-sm);
+    border: 0;
+    border-radius: var(--radius);
+    background: var(--color-tile);
+    box-shadow: inset 0 0 0 1px var(--color-hair);
+    color: var(--color-ink);
+    font: inherit;
+    caret-color: var(--color-action);
+    transition: box-shadow var(--dur-micro) var(--ease), background-color var(--dur-micro) var(--ease);
+  }
+  .input::placeholder, .textarea::placeholder { color: var(--color-ink-3); opacity: 1; }
+  .input:hover, .textarea:hover, .select:hover { background: var(--color-tile-2); }
+  .input:focus-visible, .textarea:focus-visible, .select:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--color-focus); }
+  .input[aria-invalid="true"], .textarea[aria-invalid="true"], .select[aria-invalid="true"] { box-shadow: inset 0 0 0 2px var(--color-danger); }
+  .input:disabled, .textarea:disabled, .select:disabled { opacity: 0.5; cursor: not-allowed; }
+  .input.mono { font-family: var(--font-mono); font-size: var(--text-sm); }
+  .textarea { min-block-size: 7rem; resize: vertical; line-height: 1.5; }
+  .select { appearance: none; padding-inline-end: 2.25rem; background-image: linear-gradient(45deg, transparent 50%, var(--color-ink-3) 50%), linear-gradient(135deg, var(--color-ink-3) 50%, transparent 50%); background-position: right 1.1rem center, right 0.8rem center; background-size: 0.3rem 0.3rem; background-repeat: no-repeat; }
+
+  /* Checkboxes and radios take the action colour. A row puts the box before its label. */
+  .check { display: flex; align-items: flex-start; gap: var(--space-xs); min-block-size: 1.75rem; cursor: pointer; }
+  .check input { inline-size: 1.125rem; block-size: 1.125rem; margin: 0.18em 0 0; flex: none; accent-color: var(--color-action); }
+
+  /* A switch: a checkbox drawn as a capsule. */
+  .switch { display: inline-flex; align-items: center; gap: var(--space-sm); cursor: pointer; }
+  .switch input { appearance: none; position: relative; inline-size: 2.75rem; block-size: 1.625rem; margin: 0; flex: none; border-radius: var(--radius-pill); background: var(--color-rule); cursor: pointer; transition: background-color var(--dur-short) var(--ease); }
+  .switch input::before { content: ""; position: absolute; inset-block-start: 3px; inset-inline-start: 3px; inline-size: 1.25rem; block-size: 1.25rem; border-radius: 50%; background: var(--color-paper); box-shadow: 0 1px 3px var(--shadow-float); transition: translate var(--dur-short) var(--ease-out); }
+  .switch input:checked { background: var(--color-action); }
+  .switch input:checked::before { translate: 1.125rem 0; }
+  .switch input:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { .switch input, .switch input::before { transition: none; } }
+
+  /* A search or command field in a capsule, with a : or / prompt before it. */
+  .search { display: flex; align-items: center; gap: var(--space-xs); min-block-size: var(--tap); padding-inline: var(--space-md); border-radius: var(--radius-pill); background: var(--color-tile); box-shadow: inset 0 0 0 1px var(--color-hair); font-family: var(--font-mono); }
+  .search:focus-within { box-shadow: inset 0 0 0 2px var(--color-focus); }
+  .search > span { color: var(--color-ink-3); }
+  .search input { flex: 1; min-block-size: var(--tap); border: 0; background: transparent; color: inherit; font: inherit; caret-color: var(--color-action); }
+  .search input:focus-visible { outline: none; }
+}

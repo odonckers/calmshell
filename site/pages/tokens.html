@@ -1,0 +1,36 @@
+<!-- title: Tokens · file: tokens.md · icon: tiles · summary: Every Calmshell token, its light and dark value, and the contrast of every ink on every ground. -->
+      <article class="reading docs">
+        <header>
+          <p class="eyebrow">~/tokens/</p>
+          <h1>Tokens</h1>
+          <p class="summary">Components read these and nothing else. Colours are written once with <code>light-dark()</code>, so the page follows the system scheme, or the one picked with <code>:theme</code>.</p>
+        </header>
+
+        <section data-file="colour.md">
+          {{tokens}}
+        </section>
+
+        <section data-file="type.md">
+          <h2 id="type">Type</h2>
+          <div class="table-scroll block">
+            <table class="table">
+              <thead><tr><th>Role</th><th>Face</th><th>Size</th><th>Weight and tracking</th></tr></thead>
+              <tbody>
+                <tr><td>Display (hero)</td><td>Inter Variable, optical sizes</td><td class="mono">--text-display</td><td>650, -0.035em, line height 1.02</td></tr>
+                <tr><td>Page title</td><td>Inter</td><td class="mono">--text-h1</td><td>600, -0.035em</td></tr>
+                <tr><td>Section heading</td><td>Inter</td><td class="mono">--text-h2</td><td>600, -0.025em</td></tr>
+                <tr><td>Lead</td><td>Inter</td><td class="mono">--text-lead</td><td>400, line height 1.38</td></tr>
+                <tr><td>Body</td><td>Inter</td><td class="mono">--text-body</td><td>400, -0.011em</td></tr>
+                <tr><td>Eyebrow, meta, keys</td><td>Commit Mono</td><td class="mono">--text-xs to --text-sm</td><td>400, no tracking</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Keep headlines to about 16 characters a line and leads to about 36 to 48.</p>
+        </section>
+
+        <section data-file="contrast.md">
+          <h2 id="contrast">Contrast</h2>
+          <p>Text needs 4.5:1 on every ground it sits on, hover fills included (WCAG 2.2, 1.4.3). The focus ring and the action colour need 3:1 as marks (1.4.11). Translucent colours are blended over the page first. <code>npm run check:contrast</code> runs this table in CI.</p>
+          {{contrast}}
+        </section>
+      </article>

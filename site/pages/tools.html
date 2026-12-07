@@ -1,0 +1,63 @@
+<!-- title: Tools · file: tools.md · icon: page · summary: Link-preview cards, the icon set and its rules, the favicon, the diagram skin and an agent skill. -->
+      <article class="reading docs">
+        <header>
+          <p class="eyebrow">~/tools/</p>
+          <h1>Tools</h1>
+          <p class="summary">The pieces around the CSS: cards for link previews, icons, the favicon, a diagram skin, and a skill that teaches an agent the rules.</p>
+        </header>
+
+        <section data-file="og.md">
+          <h2 id="og">Link-preview cards</h2>
+          <p><code>calmshell/og</code> draws a 1200×630 PNG at build time: the eyebrow, a title that ends in the cursor, the lead, and a footer with the owner's name and site. Satori lays it out and resvg paints it, so no browser is needed. Install <code>satori</code>, <code>@resvg/resvg-js</code>, <code>@fontsource/inter</code> and <code>@fontsource/commit-mono</code>.</p>
+          <pre><code>import { renderCard } from "calmshell/og";
+
+const png = await renderCard(
+  { eyebrow: "~/journal/", title: "From a name to version 0.1", description: "…" },
+  { owner: "owen donckers", site: "odonckers.dev", photo: "public/owen.jpg", theme: "light" },
+);</code></pre>
+          <p>With a photo the card sets it large beside the words; pass <code>portrait: false</code> to set it small by the name. Pass <code>colours</code> when you change the theme. This site's own card is at <a href="og.png">og.png</a>.</p>
+        </section>
+
+        <section data-file="icons.md">
+          <h2 id="icons">Icons</h2>
+          <ul class="icon-row">
+            <li>{{icon:notebook}}notebook</li>
+            <li>{{icon:clock}}clock</li>
+            <li>{{icon:page}}page</li>
+            <li>{{icon:tiles}}tiles</li>
+            <li>{{icon:layers}}layers</li>
+          </ul>
+          <p>Sharp icons that match the mono type, in <code>icons/</code>. Draw new ones to the same rules:</p>
+          <ul>
+            <li>A 32-unit canvas shown at 16px. Live area 3 to 29; coordinates snap to 0.5.</li>
+            <li>Stroked paths 3 units wide, square caps, miter joins. Circles stay round; diagonals at 45° or 2:1.</li>
+            <li>One solid block per icon: the cursor, on the part that names the object.</li>
+            <li>One tone, <code>currentColor</code>. Gaps at least 2.5 units. One object, two or three parts, no letters.</li>
+            <li>Brand marks come from Simple Icons, in <code>currentColor</code>, and are never redrawn in this style.</li>
+          </ul>
+        </section>
+
+        <section data-file="favicon.md">
+          <h2 id="favicon">Favicon</h2>
+          <p><code>icons/favicon.svg</code>: a <code>&gt;</code> prompt in ink and a block cursor in the accent. An SVG media query swaps both to the dark theme when the system is dark. Change the two colours in its <code>&lt;style&gt;</code> to match your theme.</p>
+        </section>
+
+        <section data-file="diagrams.md">
+          <h2 id="diagrams">Diagrams</h2>
+          <p>The <code>--d-*</code> tokens skin drawn diagrams so they follow light and dark: <code>--d-paper</code>, <code>--d-ink</code>, <code>--d-muted</code>, <code>--d-soft</code>, <code>--d-rule</code>, <code>--d-accent</code> (the focal node, one or two per diagram), <code>--d-accent-tint</code> and <code>--d-link</code>. Inline the SVG and use them as <code>fill</code> and <code>stroke</code>. Put it in a <code>.diagram</code> tile, or <code>.diagram.drawn</code> for a paper ground with a hairline edge.</p>
+        </section>
+
+        <section data-file="skill.md">
+          <h2 id="skill">Agent skill</h2>
+          <p><code>skills/calmshell/SKILL.md</code> teaches a coding agent the rules, the tokens and the components, so pages it builds come out in Calmshell. Copy it into <code>.claude/skills/</code> in your project.</p>
+        </section>
+
+        <section data-file="lint.md">
+          <h2 id="lint">Checks</h2>
+          <ul>
+            <li><code>npm run check:contrast</code>: every ink on every ground, both schemes.</li>
+            <li><code>npm run check:tokens</code>: no component reads an undeclared token, and every token is read.</li>
+            <li><code>npm run test:browser</code>: every docs page in Chromium with axe, the keys and the command line, and no overflow at 320px.</li>
+          </ul>
+        </section>
+      </article>

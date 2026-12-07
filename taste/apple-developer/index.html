@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taste · Apple Developer design pages</title>
+<style>
+  @font-face { font-family: "Inter Variable"; src: url("fonts/inter-latin-opsz-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+  @font-face { font-family: "Commit Mono"; src: url("fonts/commit-mono-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Commit Mono"; src: url("fonts/commit-mono-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+  :root { --canvas: #e9e9ec; --canvas-ink: #6e6e73; }
+  :root {
+    --taste-ground: #ffffff;
+    --taste-tile: #f5f5f7;
+    --taste-tile-2: #e8e8ed;
+    --taste-ink: #1d1d1f;
+    --taste-ink-soft: #424245;
+    --taste-ink-faint: #86868b;
+    --taste-line: #d2d2d7;
+    --taste-accent: #0071e3;
+    --taste-link: #0066cc;
+    --taste-dark: #000000;
+    --taste-dark-tile: #1d1d1f;
+    --taste-sans: "Inter Variable", system-ui, sans-serif;
+    --taste-mono: "Commit Mono", ui-monospace, monospace;
+    --taste-radius: 18px;
+    --taste-ease: cubic-bezier(0.4, 0, 0.6, 1);
+    --taste-ease-in: cubic-bezier(0.4, 0.1, 0.4, 1);
+  }
+</style>
+<script src="canvas.js"></script>
+</head>
+<body>
+<!--
+TASTE · Apple Developer design pages
+Source:   https://developer.apple.com/design/ and /design/human-interface-guidelines/ · captured 2026-12-06 (www.apple.com is blocked from the build machine)
+Feels:    bright, calm and airy; grey tiles on white, one blue, the type does the work; motion you barely see
+Rules:    - Ink #1d1d1f / #424245 / #86868b on #ffffff; tiles #f5f5f7; one blue, #0071e3 for fills and #0066cc for links
+          - Display 600 at 40/44 to 48/52, Inter tracking -0.025em; body 17/25 at 400, -0.011em; captions 12/16
+          - Tiles radius 18 with no border and no shadow; buttons are 980px capsules; fields radius 10
+          - Content ≤ 980 wide and centred; tiles two-up with a 24 gap; words centred inside a tile, left in prose
+          - Nav 48 tall, white at 80% with saturate(1.8) blur(20px), links 12px, a hairline of black at 8% below
+          - Hover is colour only, 0.32s cubic-bezier(.4,0,.6,1); fades 0.5s; nothing moves more than 4px
+Swaps:    SF Pro Display and Text → Inter Variable with its optical-size axis: SF Pro is licensed for Apple platforms only.
+          Tracking re-set for Inter, which runs wider than SF at display sizes.
+Avoid:    shadows or borders on tiles, a second accent, weights above 700, all caps, dense layouts, centred body text in prose
+source.png is the reference: not committed, remove it before sharing
+-->
+
+<template id="source" data-name="Source · developer.apple.com/design, 1440 wide, first screen" data-w="720">
+  <style>:host { display: block; background: #fff; } img { display: block; width: 100%; height: auto; }</style>
+  <img src="source.png" alt="The first screen of the reference page">
+</template>
+
+<template id="palette" data-name="Palette · white, grey tiles, near-black ink, one blue" data-w="640">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font: 13px/18px var(--taste-sans); }
+    .wrap { padding: 28px; }
+    .strip { display: flex; height: 110px; border-radius: 12px; overflow: hidden; outline: 1px solid rgb(0 0 0 / .06); }
+    .keys { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 14px 16px; margin-top: 20px; }
+    .keys i { display: block; width: 14px; height: 14px; border-radius: 4px; margin-bottom: 8px; outline: 1px solid rgb(0 0 0 / .08); }
+    .role { color: var(--taste-ink-faint); }
+  </style>
+  <div class="wrap">
+    <div class="strip">
+      <div style="flex:62;background:#f5f5f7"></div><div style="flex:24;background:#fff"></div><div style="flex:5;background:#1d1d1f"></div><div style="flex:4;background:#424245"></div><div style="flex:2;background:#e8e8ed"></div><div style="flex:2;background:#0066cc"></div><div style="flex:1;background:#0071e3"></div>
+    </div>
+    <div class="keys">
+      <div><i style="background:#f5f5f7"></i>#f5f5f7<div class="role">tile · the page ground in bands</div></div>
+      <div><i style="background:#ffffff"></i>#ffffff<div class="role">ground · nav, prose</div></div>
+      <div><i style="background:#1d1d1f"></i>#1d1d1f<div class="role">ink · headings, body</div></div>
+      <div><i style="background:#424245"></i>#424245<div class="role">ink soft · tile body</div></div>
+      <div><i style="background:#86868b"></i>#86868b<div class="role">ink faint · captions</div></div>
+      <div><i style="background:#e8e8ed"></i>#e8e8ed<div class="role">tile 2 · fields, pressed</div></div>
+      <div><i style="background:#0066cc"></i>#0066cc<div class="role">link · "Browse ›"</div></div>
+      <div><i style="background:#0071e3"></i>#0071e3<div class="role">accent · filled capsule</div></div>
+      <div><i style="background:#000"></i>#000000<div class="role">dark band ground</div></div>
+    </div>
+  </div>
+</template>
+
+<template id="fonts" data-name="Fonts · Inter for SF, Commit Mono for the terminal" data-w="600">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .card { padding: 28px; display: grid; grid-template-columns: auto 1fr; gap: 6px 28px; align-items: end; }
+    .aa { font-size: 120px; line-height: .8; letter-spacing: -0.04em; font-weight: 600; }
+    .set { font-size: 15px; line-height: 22px; color: var(--taste-ink-soft); word-break: break-all; }
+    .weights { grid-column: 1 / -1; margin-top: 22px; border-top: 1px solid var(--taste-line); }
+    .weights div { display: flex; justify-content: space-between; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--taste-line); font-size: 22px; letter-spacing: -0.015em; }
+    .weights span { font: 400 12px/1 var(--taste-sans); letter-spacing: 0; color: var(--taste-ink-faint); }
+    .mono { font-family: var(--taste-mono); letter-spacing: 0; }
+    .name { grid-column: 1 / -1; margin-top: 14px; font-size: 13px; color: var(--taste-ink-faint); }
+  </style>
+  <div class="card">
+    <div class="aa">Aa</div>
+    <div class="set">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789</div>
+    <div class="weights">
+      <div style="font-weight:600">Build it quietly <span>600 · headings, tile titles</span></div>
+      <div style="font-weight:400">Build it quietly <span>400 · body, links, nav</span></div>
+      <div class="mono">:e build.md <span>Commit Mono 400 · the terminal layer</span></div>
+    </div>
+    <div class="name">SF Pro Display and Text → Inter Variable (opsz). Commit Mono is this site's own, not the source's.</div>
+  </div>
+</template>
+
+<template id="type-scale" data-name="Type scale · display to caption" data-w="720">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .row { display: grid; grid-template-columns: 1fr 210px; align-items: baseline; gap: 24px; padding: 14px 28px; border-top: 1px solid var(--taste-line); }
+    .row:first-child { border-top: 0; padding-top: 28px; }
+    .row:last-child { padding-bottom: 28px; }
+    .label { font-size: 12px; line-height: 16px; color: var(--taste-ink-faint); font-variant-numeric: tabular-nums; }
+  </style>
+  <div class="row"><span style="font: 600 48px/52px var(--taste-sans); letter-spacing: -0.025em">Tools that step aside</span><span class="label">display · 600 · 48/52 · −0.025em</span></div>
+  <div class="row"><span style="font: 600 40px/44px var(--taste-sans); letter-spacing: -0.022em">Read the notes</span><span class="label">section · 600 · 40/44 · −0.022em</span></div>
+  <div class="row"><span style="font: 600 24px/28px var(--taste-sans); letter-spacing: -0.015em">A tile's title</span><span class="label">tile title · 600 · 24/28 · −0.015em</span></div>
+  <div class="row"><span style="font: 400 21px/29px var(--taste-sans); letter-spacing: -0.01em; color: var(--taste-ink-soft)">A lead line that sets up the section.</span><span class="label">lead · 400 · 21/29 · −0.01em</span></div>
+  <div class="row"><span style="font: 400 17px/25px var(--taste-sans); letter-spacing: -0.011em">Body copy reads at seventeen pixels.</span><span class="label">body · 400 · 17/25 · −0.011em</span></div>
+  <div class="row"><span style="font: 400 12px/16px var(--taste-sans); color: var(--taste-ink-faint)">Updated two days ago</span><span class="label">caption · 400 · 12/16 · 0</span></div>
+</template>
+
+<template id="signature" data-name="Signature · headline over two grey tiles, each a picture, title and link" data-w="960">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); padding: 56px 40px; }
+    h2 { margin: 0 0 32px; text-align: center; font: 600 40px/44px var(--taste-sans); letter-spacing: -0.022em; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .tile { background: var(--taste-tile); border-radius: var(--taste-radius); overflow: hidden; text-align: center; padding-bottom: 32px; }
+    .pic { height: 190px; display: grid; place-items: center; }
+    .a { background: radial-gradient(90% 120% at 50% 110%, #ffe48a 0%, #f6c544 35%, #f08a5d 70%, #b55aa6 100%); }
+    .b { background: #e8e8ed; }
+    .win { width: 70%; border-radius: 10px; background: #fff; box-shadow: 0 1px 0 rgb(0 0 0 / .04), 0 10px 30px rgb(0 0 0 / .08); text-align: left; overflow: hidden; }
+    .bar { height: 22px; display: flex; gap: 6px; align-items: center; padding: 0 10px; background: #f5f5f7; font: 400 10px/1 var(--taste-mono); color: var(--taste-ink-faint); }
+    .bar i { width: 8px; height: 8px; border-radius: 50%; background: #d2d2d7; }
+    .code { margin: 0; padding: 12px 14px; font: 400 11px/16px var(--taste-mono); color: var(--taste-ink); white-space: pre; }
+    .sun { width: 74px; height: 74px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #fff9d6, #ffd84d 60%, #f5a623); box-shadow: 0 0 60px rgb(255 216 77 / .7); }
+    h3 { margin: 24px 0 6px; font: 600 24px/28px var(--taste-sans); letter-spacing: -0.015em; }
+    p { margin: 0 auto; max-width: 30ch; font: 400 17px/25px var(--taste-sans); letter-spacing: -0.011em; color: var(--taste-ink-soft); }
+    a { display: inline-block; margin-top: 14px; font: 400 17px/25px var(--taste-sans); color: var(--taste-link); text-decoration: none; transition: color .32s var(--taste-ease); }
+    a:hover { text-decoration: underline; }
+    a:focus-visible { outline: 2px solid var(--taste-accent); outline-offset: 3px; border-radius: 4px; }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
+  <h2>Everything the agents run on.</h2>
+  <div class="grid">
+    <div class="tile"><div class="pic a"><div class="sun" role="img" aria-label="A warm sun on an evening gradient"></div></div><h3>The sky above</h3><p>A colour that follows the reader's own sunset.</p><a href="#">See it change ›</a></div>
+    <div class="tile"><div class="pic b"><div class="win" role="img" aria-label="A small terminal window"><div class="bar"><i></i><i></i><i></i>&nbsp;run.log</div><pre class="code">✓ instructions   versioned
+✓ test cases     passing
+▸ approval       waiting</pre></div></div><h3>Run logs</h3><p>Every step kept, and a person says yes.</p><a href="#">Read the line ›</a></div>
+  </div>
+</template>
+
+<template id="buttons" data-name="Button · capsule, outline capsule and text link, every state" data-w="600">
+  <style>
+    :host { display: block; background: var(--taste-ground); font-family: var(--taste-sans); }
+    .grid { display: grid; grid-template-columns: repeat(4, auto); justify-content: start; gap: 16px 18px; padding: 28px; align-items: center; }
+    .label { font-size: 12px; color: var(--taste-ink-faint); }
+    button { font: 400 17px/1 var(--taste-sans); letter-spacing: -0.011em; border-radius: 980px; padding: 11px 22px; cursor: pointer; transition: background-color .32s var(--taste-ease), color .32s var(--taste-ease); }
+    .primary { color: #fff; background: var(--taste-accent); border: 1px solid var(--taste-accent); }
+    .primary:hover, .primary.is-hover { background: #0077ed; }
+    .primary:active, .primary.is-press { background: #006edb; }
+    .secondary { color: var(--taste-link); background: transparent; border: 1px solid var(--taste-accent); }
+    .secondary:hover, .secondary.is-hover { background: var(--taste-accent); color: #fff; }
+    .secondary:active, .secondary.is-press { background: #006edb; color: #fff; }
+    .link { all: unset; font: 400 17px/1 var(--taste-sans); color: var(--taste-link); cursor: pointer; }
+    .link:hover, .link.is-hover { text-decoration: underline; }
+    :is(button):focus-visible, .is-focus { outline: 2px solid var(--taste-accent); outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) { button { transition: none; } }
+  </style>
+  <div class="grid">
+    <span class="label">rest</span><span class="label">hover</span><span class="label">press</span><span class="label">focus</span>
+    <button class="primary" type="button">Get started</button><button class="primary is-hover" type="button">Get started</button><button class="primary is-press" type="button">Get started</button><button class="primary is-focus" type="button">Get started</button>
+    <button class="secondary" type="button">Learn more</button><button class="secondary is-hover" type="button">Learn more</button><button class="secondary is-press" type="button">Learn more</button><button class="secondary is-focus" type="button">Learn more</button>
+    <button class="link" type="button">Browse all ›</button><button class="link is-hover" type="button">Browse all ›</button><button class="link" type="button">Browse all ›</button><button class="link is-focus" type="button">Browse all ›</button>
+  </div>
+</template>
+
+<template id="nav" data-name="Nav · frosted bar over content" data-w="720" data-h="150">
+  <style>
+    :host { display: block; position: relative; height: 100%; overflow: hidden; font-family: var(--taste-sans); background: var(--taste-ground); }
+    .under { position: absolute; inset: 20px 40px 0; border-radius: var(--taste-radius); background: radial-gradient(80% 140% at 30% 100%, #f6c544, #f08a5d 55%, #6a5acd); }
+    nav { position: absolute; inset: 0 0 auto; height: 48px; display: flex; align-items: center; gap: 28px; padding: 0 40px; background: rgb(255 255 255 / .8); backdrop-filter: saturate(1.8) blur(20px); -webkit-backdrop-filter: saturate(1.8) blur(20px); border-bottom: 1px solid rgb(0 0 0 / .08); }
+    b { font: 600 15px/1 var(--taste-sans); letter-spacing: -0.01em; color: var(--taste-ink); margin-right: auto; }
+    a { font: 400 12px/1 var(--taste-sans); color: var(--taste-ink); opacity: .8; text-decoration: none; transition: opacity .32s var(--taste-ease); }
+    a:hover { opacity: 1; }
+    a:focus-visible { outline: 2px solid var(--taste-accent); outline-offset: 4px; border-radius: 3px; }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
+  <div class="under" aria-hidden="true"></div>
+  <nav><b>Northwind</b><a href="#">Overview</a><a href="#">Notes</a><a href="#">Tools</a><a href="#">Contact</a></nav>
+</template>
+
+<template id="field" data-name="Input · search field, rest and focus" data-w="480">
+  <style>
+    :host { display: block; background: var(--taste-ground); font-family: var(--taste-sans); padding: 28px; }
+    label { display: block; font-size: 12px; color: var(--taste-ink-faint); margin: 0 0 6px; }
+    input { box-sizing: border-box; width: 100%; height: 44px; padding: 0 14px; border: 1px solid var(--taste-line); border-radius: 10px; background: #fff; font: 400 17px/1 var(--taste-sans); color: var(--taste-ink); transition: border-color .32s var(--taste-ease), box-shadow .32s var(--taste-ease); }
+    input + label { margin-top: 18px; }
+    input:focus-visible, input.is-focus { outline: none; border-color: var(--taste-accent); box-shadow: 0 0 0 4px rgb(0 113 227 / .18); }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
+  <label for="a">Rest</label><input id="a" placeholder="Search notes">
+  <label for="b">Focus</label><input id="b" class="is-focus" value="liquid">
+</template>
+
+<template id="application" data-name="Application · a terminal statusline and command line in this taste" data-w="640">
+  <style>
+    :host { display: block; background: var(--taste-tile); font-family: var(--taste-sans); padding: 36px 28px; }
+    .palette { margin: 0 auto 28px; max-width: 480px; border-radius: 14px; background: rgb(255 255 255 / .86); backdrop-filter: saturate(1.8) blur(20px); box-shadow: 0 0 0 1px rgb(0 0 0 / .06), 0 20px 50px rgb(0 0 0 / .12); overflow: hidden; }
+    .in { display: flex; gap: 10px; align-items: center; height: 52px; padding: 0 18px; font: 400 21px/1 var(--taste-mono); color: var(--taste-ink); border-bottom: 1px solid rgb(0 0 0 / .08); }
+    .in span { color: var(--taste-ink-faint); }
+    .caret { width: 2px; height: 22px; background: var(--taste-accent); }
+    ul { list-style: none; margin: 0; padding: 6px; }
+    li { display: flex; justify-content: space-between; padding: 9px 12px; border-radius: 8px; font: 400 15px/1.2 var(--taste-sans); color: var(--taste-ink); }
+    li.on { background: var(--taste-accent); color: #fff; }
+    li kbd { font: 400 12px/1 var(--taste-mono); opacity: .7; }
+    .status { display: flex; align-items: center; gap: 12px; width: max-content; margin: 0 auto; padding: 6px 8px 6px 6px; border-radius: 980px; background: rgb(29 29 31 / .78); color: #f5f5f7; font: 400 12px/1 var(--taste-mono); backdrop-filter: saturate(1.8) blur(20px); }
+    .mode { padding: 6px 10px; border-radius: 980px; background: #f6c544; color: #1d1d1f; font-weight: 700; }
+    .faint { color: #86868b; }
+  </style>
+  <div class="palette" role="img" aria-label="A command line open over the page">
+    <div class="in"><span>:</span>e journal<i class="caret"></i></div>
+    <ul><li class="on">Open the journal <kbd>↵</kbd></li><li>Open the stack <kbd>e stack</kbd></li><li>Leave the page <kbd>q</kbd></li></ul>
+  </div>
+  <div class="status" role="img" aria-label="A statusline capsule"><span class="mode">NORMAL</span><span>journal/</span><span class="faint">42%</span><span class="faint">⌘K</span></div>
+</template>
+</body>
+</html>

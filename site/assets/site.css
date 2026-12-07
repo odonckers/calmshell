@@ -1,0 +1,22 @@
+/* Docs-only styles: the example frames and token swatches. Everything else is Calmshell. */
+.example { margin: var(--space-lg) 0 0; border-radius: var(--radius-lg); box-shadow: var(--edge); overflow: hidden; }
+.example .live { padding: var(--space-xl) var(--space-lg); background: var(--color-paper); }
+.example .live > * + * { margin-block-start: var(--space-md); }
+.example pre { margin: 0; padding: var(--space-md) var(--space-lg); overflow-x: auto; background: var(--color-tile); font-size: var(--text-xs); line-height: 1.6; color: var(--color-ink-2); }
+.example .live .corner, .example .live .rail { position: static; translate: none; }
+.example .live .corner { margin-block-start: 3rem; }
+.example .live .rail { visibility: visible; opacity: 1; transform: none; }
+.example .live .cmdline { position: static; display: block; inline-size: auto; }
+.swatch { display: inline-block; inline-size: 1.1em; block-size: 1.1em; margin-inline-end: 0.5em; vertical-align: -0.2em; border-radius: 4px; background: var(--sw); box-shadow: var(--edge); }
+.reading.docs { --max: 52rem; inline-size: min(100% - 2 * var(--gutter), 52rem); }
+.docs h2 { margin-block-start: var(--space-2xl); font-size: 1.75rem; }
+.docs h3 { margin-block-start: var(--space-xl); font-size: 1.25rem; }
+.docs > section > * + *, .docs > * + * { margin-block-start: var(--space-md); }
+.docs section { scroll-margin-block-start: var(--space-lg); }
+.docs pre:not(.example pre) { overflow-x: auto; padding: var(--space-md) var(--space-lg); border-radius: var(--radius); background: var(--color-tile); font-size: var(--text-sm); line-height: 1.55; }
+.docs :not(pre) > code { padding: 0.05em 0.35em; border-radius: var(--radius-sm); background: var(--color-tile); }
+.docs ul:not([class]), .docs ol:not([class]) { padding-inline-start: 1.25em; }
+.docs li + li { margin-block-start: var(--space-2xs); }
+.icon-row { display: flex; flex-wrap: wrap; gap: var(--space-lg); list-style: none; }
+.icon-row li { display: grid; justify-items: center; gap: var(--space-xs); font: 400 var(--text-xs) / 1 var(--font-mono); color: var(--color-ink-3); }
+.icon-row svg { inline-size: 32px; block-size: 32px; color: var(--color-ink); }
