@@ -1,0 +1,108 @@
+{
+  "name": "calmshell",
+  "version": "0.1.0",
+  "description": "A calm design system with a terminal underneath: tokens, CSS, keyboard-driven shell and docs.",
+  "keywords": [
+    "design-system",
+    "css",
+    "design-tokens",
+    "light-dark",
+    "keyboard-navigation",
+    "command-palette",
+    "accessibility"
+  ],
+  "homepage": "https://calmshell.odonckers.dev/",
+  "bugs": {
+    "url": "https://github.com/odonckers/calmshell/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/odonckers/calmshell.git"
+  },
+  "license": "MIT",
+  "author": "Owen Donckers",
+  "type": "module",
+  "style": "css/calmshell.css",
+  "exports": {
+    ".": "./css/calmshell.css",
+    "./css/*": "./css/*",
+    "./shell": {
+      "types": "./js/shell.d.ts",
+      "default": "./js/shell.js"
+    },
+    "./og": "./og/card.mjs",
+    "./icons/*": "./icons/*",
+    "./themes/*": "./themes/*",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "calmshell-theme": "scripts/theme.mjs",
+    "calmshell-contrast": "scripts/contrast.mjs"
+  },
+  "files": [
+    "css/",
+    "js/",
+    "og/",
+    "icons/",
+    "themes/",
+    "scripts/",
+    "docs/",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node site/build.mjs",
+    "serve": "node site/serve.mjs",
+    "check:contrast": "node scripts/contrast.mjs",
+    "check:tokens": "node scripts/check-tokens.mjs",
+    "check:types": "tsc -p tsconfig.json",
+    "test:unit": "node --test tests/unit/*.test.mjs",
+    "test:browser": "playwright test",
+    "test": "npm run check:contrast && npm run check:tokens && npm run check:types && npm run test:unit && npm run build && npm run test:browser",
+    "changelog": "git-cliff -o CHANGELOG.md"
+  },
+  "peerDependencies": {
+    "@fontsource-variable/inter": ">=5",
+    "@fontsource/commit-mono": ">=5",
+    "@fontsource/inter": ">=5",
+    "@resvg/resvg-js": ">=2",
+    "satori": ">=0.10"
+  },
+  "peerDependenciesMeta": {
+    "@fontsource-variable/inter": {
+      "optional": true
+    },
+    "@fontsource/commit-mono": {
+      "optional": true
+    },
+    "@fontsource/inter": {
+      "optional": true
+    },
+    "@resvg/resvg-js": {
+      "optional": true
+    },
+    "satori": {
+      "optional": true
+    }
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
+    "@fontsource-variable/inter": "5.3.1",
+    "@fontsource/commit-mono": "5.3.1",
+    "@fontsource/inter": "5.3.1",
+    "@playwright/test": "1.65.1",
+    "@resvg/resvg-js": "2.6.2",
+    "@types/node": "22.20.7",
+    "git-cliff": "2.14.2",
+    "satori": "0.64.3",
+    "typescript": "7.0.2"
+  }
+}

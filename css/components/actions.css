@@ -1,0 +1,61 @@
+/* Actions: the filled capsule, text links with a chevron, chips, status words and the segmented control. */
+@layer calmshell.components {
+  /* One filled capsule for the main action on a screen. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-xs);
+    min-block-size: var(--tap);
+    padding: var(--space-xs) 1.375rem;
+    border: 1px solid var(--color-action);
+    border-radius: var(--radius-pill);
+    background: var(--color-action);
+    color: var(--color-action-ink);
+    font: 400 var(--text-body) / 1.2 var(--font-sans);
+    letter-spacing: -0.011em;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color var(--dur-short) var(--ease), color var(--dur-short) var(--ease);
+  }
+  .btn:hover { background: var(--color-action-hover); text-decoration: none; }
+  .btn:active { background: var(--color-action); filter: brightness(0.94); }
+  .btn.ghost { background: transparent; color: var(--color-accent); }
+  .btn.ghost:hover, .btn.ghost:active { background: var(--color-action); color: var(--color-action-ink); }
+  /* A quiet capsule for a second action that has to be a button. */
+  .btn.quiet { border-color: transparent; background: var(--color-hair); color: var(--color-ink); }
+  .btn.quiet:hover { background: var(--color-tile-2); }
+  .btn.small { min-block-size: 2.25rem; padding-inline: var(--space-md); font-size: var(--text-sm); }
+  .btn:disabled, .btn[aria-disabled="true"] { opacity: 0.45; pointer-events: none; }
+
+  /* "Learn more ›": a link with a chevron that leans forward on hover. */
+  .more { display: inline-flex; align-items: center; gap: 0.3em; padding-block: var(--space-xs); font-size: var(--text-body); }
+  .more::after { content: "›"; font-size: 1.15em; line-height: 1; transition: transform var(--dur-short) var(--ease); }
+  .more:hover::after { transform: translateX(3px); }
+  .more:active { opacity: 0.7; }
+  @media (prefers-reduced-motion: reduce) { .more::after { transition: none; } }
+
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-xl); }
+  /* On a phone, stacked buttons share one width. */
+  @media (max-width: 40rem) { .actions:has(.btn + .btn) { flex-direction: column; align-items: stretch; } }
+
+  .chips { display: flex; flex-wrap: wrap; gap: var(--space-xs); list-style: none; font-size: var(--text-sm); }
+  .chips > * { padding: var(--space-2xs) var(--space-sm); border-radius: var(--radius-pill); background: var(--color-tile); }
+
+  /* A status word, set like an editor mode. */
+  .state { display: inline-block; padding: 0.1em 0.55em; border-radius: var(--radius-pill); background: var(--color-tile-2); color: var(--color-ink); font-family: var(--font-mono); font-size: var(--text-xs); }
+  .state.lit { background: var(--color-field); color: var(--color-field-ink); }
+  .state.done { background: var(--color-ink); color: var(--color-paper); }
+  .state.ok { background: var(--color-ok-wash); color: var(--color-ok); }
+  .state.warn { background: var(--color-warn-wash); color: var(--color-warn); }
+  .state.danger { background: var(--color-danger-wash); color: var(--color-danger); }
+
+  /* A segmented control: radio buttons in a capsule. */
+  .segmented { display: inline-flex; gap: 2px; padding: 3px; margin: 0; border: 0; border-radius: var(--radius-pill); background: var(--color-hair); }
+  .segmented legend { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+  .segmented label { position: relative; display: grid; place-items: center; min-block-size: 2.25rem; padding-inline: var(--space-md); border-radius: var(--radius-pill); color: var(--color-ink-2); font-size: var(--text-sm); cursor: pointer; transition: background-color var(--dur-short) var(--ease), color var(--dur-short) var(--ease); }
+  .segmented input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+  .segmented label:has(input:checked) { background: var(--color-paper); color: var(--color-ink); box-shadow: 0 1px 3px var(--shadow-float); }
+  .segmented label:has(input:focus-visible) { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+}

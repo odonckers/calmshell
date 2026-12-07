@@ -1,0 +1,207 @@
+<!-- title: Components · file: components.md · icon: layers · summary: Every Calmshell component, live, with the markup that makes it. -->
+      <article class="reading docs">
+        <header>
+          <p class="eyebrow">~/components/</p>
+          <h1>Components</h1>
+          <p class="summary">Plain HTML with a class or two. Each example below is live, with its markup under it.</p>
+        </header>
+
+        <section data-file="eyebrow.md">
+          <h2 id="eyebrow">Eyebrow, cursor and entrance</h2>
+          <p>A mono file path over each section tells the reader where they are, the way a shell prompt does. The cursor ends the hero headline and blinks five times. Children of <code>.enter</code> fade up once; set <code>--i</code> to stagger them.</p>
+          <div class="example">
+            <div class="enter">
+              <p class="eyebrow" style="--i: 0">~/journal/</p>
+              <h2 style="--i: 1">What I did today<span class="cursor" aria-hidden="true"></span></h2>
+              <p class="lead" style="--i: 2">A lead paragraph sits in ink-2, a touch quieter than the body.</p>
+              <p style="--i: 3"><span class="prompt mono">owen donckers</span> · <span class="tag">build</span> · <span class="meta">2026-12-07</span> · <span class="lineno">02</span></p>
+            </div>
+          </div><!-- /example -->
+        </section>
+
+        <section data-file="buttons.md">
+          <h2 id="buttons">Buttons and links</h2>
+          <p>One filled capsule for the main action on a screen. Other actions are text links with a <code>›</code> that leans forward on hover. <code>.ghost</code> and <code>.quiet</code> are for the rare second action that has to be a button.</p>
+          <div class="example">
+            <div class="actions">
+              <a class="btn" href="#buttons">Get started</a>
+              <a class="more" href="#buttons">Learn more</a>
+            </div>
+            <div class="actions">
+              <button class="btn ghost" type="button">Ghost</button>
+              <button class="btn quiet" type="button">Quiet</button>
+              <button class="btn small" type="button">Small</button>
+              <button class="btn" type="button" disabled>Disabled</button>
+            </div>
+          </div><!-- /example -->
+        </section>
+
+        <section data-file="chips.md">
+          <h2 id="chips">Chips, states and keys</h2>
+          <p>Chips list tags. A state is a status word set like an editor mode. Keys look like keycaps.</p>
+          <div class="example">
+            <ul class="chips"><li>astro</li><li>terraform</li><li>rust</li></ul>
+            <p><span class="state">paused</span> <span class="state lit">building</span> <span class="state done">shipped</span> <span class="state ok">passing</span> <span class="state warn">drift</span> <span class="state danger">failed</span></p>
+            <p>Press <kbd>⌘</kbd><kbd>K</kbd> or <kbd>:</kbd> to open the command line.</p>
+          </div><!-- /example -->
+        </section>
+
+        <section data-file="segmented.md">
+          <h2 id="segmented">Segmented control</h2>
+          <p>Radio buttons in a capsule, for two to four views of the same thing.</p>
+          <div class="example">
+            <fieldset class="segmented">
+              <legend>Scheme</legend>
+              <label><input type="radio" name="seg" value="light" checked>Light</label>
+              <label><input type="radio" name="seg" value="dark">Dark</label>
+              <label><input type="radio" name="seg" value="auto">Auto</label>
+            </fieldset>
+          </div><!-- /example -->
+        </section>
+
+        <section data-file="tiles.md">
+          <h2 id="tiles">Tiles and cards</h2>
+          <p>A tile is the one surface: fill, 18px radius, 1.5rem padding, no border. On a band (<code>.section.band</code>) tiles turn lighter on their own. A card makes the whole tile a link through its heading.</p>
+          <div class="example">
+            <ul class="cards">
+              <li class="card">
+                <div class="body">
+                  <p class="meta"><span class="tag">ship</span> <span>Dec 5</span></p>
+                  <h3><a href="#tiles">From a name to version 0.1</a></h3>
+                  <p class="summary">One or two sentences that make someone want to read on.</p>
+                  <p class="foot"><span class="more">Read</span></p>
+                </div>
+              </li>
+              <li class="tile"><h3>A plain tile</h3><p>For content that is not a link.</p></li>
+            </ul>
+          </div><!-- /example -->
+        </section>
+
+        <section data-file="sheets.md">
+          <h2 id="sheets">Sheets on a bench</h2>
+          <p>Project sheets sit on a six-column bench, two columns each; <code>.wide</code> takes three and <code>.full</code> all six. <code>.deep</code> sets a sheet dark in both schemes, like the base of a device.</p>
+          <div class="example">
+            <div class="bench">
+              <article class="sheet wide"><p class="meta">shipped</p><h3><a href="#sheets">redline</a></h3><p class="about">A keyboard-first terminal client for issue trackers.</p><p class="links"><a href="#sheets">Docs</a><a href="#sheets">Source</a></p></article>
+              <article class="sheet wide deep"><p class="meta">ground</p><h3><a href="#sheets">infra</a></h3><p class="about">Everything else stands on it.</p></article>
+            </div>
+          </div><!-- /example -->
+        </section>
+
+        <section data-file="lists.md">
+          <h2 id="lists">Grouped lists</h2>
+          <p>Rows in one tile, hairlines between, a chevron at the end of each link. <code>.split</code> sets a title beside its note.</p>
+          <div class="example">
+            <ul class="list split">
+              <li><a href="#lists"><h3>Fewer hours at screens</h3><p>Why the site ends with :q.</p></a></li>
+              <li><a href="#lists"><h3>Agents propose, CI acts</h3><p>Only CI holds the tokens.</p></a></li>
+              <li><div class="row"><h3>A row that is not a link</h3><p>No chevron.</p></div></li>
+            </ul>
+          </div><!-- /example -->
+        </section>
+
+        <section data-file="numbered.md">
+          <h2 id="numbered">Numbered tiles and steps</h2>
+          <p>Numbered tiles count like lines in a file. Steps join tiles with a drawn pipe; <code>.gate</code> lights the one that waits on a person.</p>
+          <div class="example">
+            <ol class="numbered two">
+              <li><h3>Read lean</h3><p>Search before asking.</p></li>
+              <li><h3>Write back</h3><p>Every task gets a row.</p></li>
+            </ol>
+            <ol class="steps">
+              <li><b>Branch</b><span>Change the code.</span></li>
+              <li><b>Plan</b><span>CI shows the diff.</span></li>
+              <li class="gate"><b>Merge</b><span>A person says yes.</span></li>
+              <li><b>Apply</b><span>CI makes it so.</span></li>
+            </ol>
+          </div><!-- /example -->
+        </section>
+
+        <section data-file="callouts.md">
+          <h2 id="callouts">Callouts</h2>
+          <p>A lit tile with a mono label, washed in the accent. <code>.ok</code>, <code>.warn</code> and <code>.danger</code> use quiet washes, never a second accent.</p>
+          <div class="example">
+            <aside class="callout"><p class="label">signoff</p><p>Nothing goes live until it's merged.</p></aside>
+            <aside class="callout warn"><p class="label">drift</p><p>A record in Cloudflare is not in code.</p></aside>
+          </div><!-- /example -->
+        </section>
+
+        <section data-file="tables.md">
+          <h2 id="tables">Tables and keys</h2>
+          <p><code>.table</code> is a data table in a tile, with mono column heads and tabular numbers in <code>.num</code> cells. Wrap it in <code>.table-scroll</code> for narrow screens. <code>.keys</code> is a two-column table of keys and what they do.</p>
+          <div class="example">
+            <div class="table-scroll">
+              <table class="table">
+                <thead><tr><th>Repo</th><th>Status</th><th class="num">PRs</th></tr></thead>
+                <tbody>
+                  <tr><td>calmshell</td><td><span class="state lit">building</span></td><td class="num mono">2</td></tr>
+                  <tr><td>infra</td><td><span class="state done">shipped</span></td><td class="num mono">17</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <table class="keys"><tbody><tr><th><kbd>j</kbd> <kbd>k</kbd></th><td>Next and previous section</td></tr><tr><th><kbd>:</kbd></th><td>Command line</td></tr></tbody></table>
+          </div><!-- /example -->
+        </section>
+
+        <section data-file="forms.md">
+          <h2 id="forms">Forms</h2>
+          <p>Fields are small boxes with a 10px radius and a hairline edge. Each sits in a <code>.field</code> with its label above and its help or error below. Tie them with <code>aria-describedby</code> and mark errors with <code>aria-invalid</code>.</p>
+          <div class="example">
+            <form class="form" action="#forms">
+              <div class="field"><label for="f-name">Name</label><input class="input" id="f-name" placeholder="owen donckers" aria-describedby="f-name-help"><p class="help" id="f-name-help">Shown on the rail.</p></div>
+              <div class="field"><label for="f-repo">Repository</label><input class="input mono" id="f-repo" value="odonckers/calmshel" aria-invalid="true" aria-describedby="f-repo-err"><p class="error" id="f-repo-err">No such repository.</p></div>
+              <div class="field"><label for="f-kind">Kind</label><select class="select" id="f-kind"><option>build</option><option>fix</option><option>ship</option></select></div>
+              <div class="field"><label for="f-note">Note</label><textarea class="textarea" id="f-note"></textarea></div>
+              <label class="check"><input type="checkbox" checked> Draft</label>
+              <label class="switch"><input type="checkbox" role="switch" checked> Dark ground</label>
+              <label class="search"><span aria-hidden="true">/</span><input type="search" placeholder="Search" aria-label="Search"></label>
+              <div class="actions"><button class="btn" type="submit">Save</button></div>
+            </form>
+          </div><!-- /example -->
+        </section>
+
+        <section data-file="disclosure.md">
+          <h2 id="disclosure">Disclosure and dialog</h2>
+          <p>A native <code>details</code> in a tile, and a native <code>dialog</code> as a sheet. Both work with the keyboard and need no script beyond <code>showModal()</code>.</p>
+          <div class="example">
+            <details class="disclosure"><summary>Why no top bar?</summary><p>The rail and the corner do its job and leave the whole height to the page.</p></details>
+            <button class="btn quiet" type="button" data-show-dialog="demo-dialog">Open a dialog</button>
+            <dialog class="sheet-dialog" id="demo-dialog" aria-labelledby="demo-dialog-title">
+              <form method="dialog">
+                <h2 id="demo-dialog-title">Merge infra PR 17?</h2>
+                <p>CI will create the repo, its Pages site and the DNS record.</p>
+                <div class="actions"><button class="btn quiet" value="cancel">Cancel</button><button class="btn" value="ok">Merge</button></div>
+              </form>
+            </dialog>
+          </div><!-- /example -->
+        </section>
+
+        <section data-file="menus.md">
+          <h2 id="menus">Menus</h2>
+          <p>A sheet of actions with their keys. Open it with the Popover API, which handles light dismiss and Escape.</p>
+          <div class="example">
+            <button class="btn quiet" type="button" popovertarget="demo-menu">Actions</button>
+            <ul class="menu-list" id="demo-menu" popover>
+              <li><button type="button">Open <kbd>o</kbd></button></li>
+              <li><button type="button">Copy link <kbd>y</kbd></button></li>
+              <li><hr></li>
+              <li><button type="button">Close <kbd>:q</kbd></button></li>
+            </ul>
+          </div><!-- /example -->
+        </section>
+
+        <section data-file="pager.md">
+          <h2 id="pager">Pager and prose</h2>
+          <p>Back in the left half, forward always in the right. <code>.prose</code> sets long-form writing: headings, lists, code, quotes and captioned pictures.</p>
+          <div class="example">
+            <div class="pager">
+              <a href="#pager"><span class="dir">‹ older</span><span class="title">Calmshell gets a home</span></a>
+              <a class="next" href="#pager"><span class="dir">newer ›</span><span class="title">Themes from any terminal</span></a>
+            </div>
+            <div class="prose" style="margin: 0">
+              <p>Prose links are <a href="#pager">underlined</a>, and <code>inline code</code> sits on a tile.</p>
+              <blockquote>A quote is a lead on a tile.</blockquote>
+            </div>
+          </div><!-- /example -->
+        </section>
+      </article>

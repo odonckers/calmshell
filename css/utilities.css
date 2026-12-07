@@ -1,0 +1,14 @@
+/* Utilities: the few one-job classes the components lean on. */
+@layer calmshell.utilities {
+  .visually-hidden {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .centre { text-align: center; margin-inline: auto; }
+  .stack > * + * { margin-block-start: var(--stack, var(--space-md)); }
+  .mono { font-family: var(--font-mono); letter-spacing: 0; }
+}

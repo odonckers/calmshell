@@ -1,0 +1,5 @@
+/* The two faces, from Fontsource, for bundlers that resolve bare imports (Vite, Astro, webpack).
+   Inter Variable carries its optical-size axis, which tightens display sizes. Commit Mono is the terminal layer. */
+@import "@fontsource-variable/inter/opsz.css";
+@import "@fontsource/commit-mono/400.css";
+@import "@fontsource/commit-mono/700.css";

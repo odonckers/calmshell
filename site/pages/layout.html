@@ -1,0 +1,70 @@
+<!-- title: Layout · file: layout.md · icon: tiles · summary: The column beside the rail, section bands, the hero, reading columns, phones and the edge lines everything sits on. -->
+      <article class="reading docs">
+        <header>
+          <p class="eyebrow">~/layout/</p>
+          <h1>Layout</h1>
+          <p class="summary">No top or bottom bars. The rail sits on the left, the column centres in the room beside it, and sections stack as bands.</p>
+        </header>
+
+        <section data-file="column.md">
+          <h2 id="column">The column</h2>
+          <p><code>.wrap</code> is the column, 64rem at most, with a gutter on each side. With a rail on the page, the column centres in the room between the rail's trailing edge and the window's right edge. There is no right-hand margin to mirror the rail, so the gap on either side of the column comes out equal.</p>
+          <p><code>.reading</code> is a 42rem reading column for essays. <code>.reading.wide</code> and <code>.writeup</code> are 46rem, with room for pictures and diagrams.</p>
+        </section>
+
+        <section data-file="sections.md">
+          <h2 id="sections">Sections and bands</h2>
+          <ul>
+            <li><code>.section</code> pads 6.5rem above and below. Put a <code>.wrap</code> inside.</li>
+            <li>Wrap sections in <code>.bands</code> to alternate <code>paper</code> and <code>paper-2</code>, or set <code>.band</code> on one. Tiles on a band turn lighter on their own.</li>
+            <li><code>.screen</code> makes a section fill one screen, so <kbd>j</kbd> and <kbd>k</kbd> move a screen at a time. Use it on a home page.</li>
+            <li><code>.centred</code> centres a section's eyebrow, heading, intro and actions.</li>
+            <li>Give the main block of a section (cards, a list, a table) the class <code>.block</code> for 4rem above it. A heading sits closer to what it labels than to what came before it.</li>
+          </ul>
+        </section>
+
+        <section data-file="hero.md">
+          <h2 id="hero">The hero</h2>
+          <p>One screen, centred: an eyebrow, a display headline of about 16 characters a line ending in the cursor, a lead of 36 to 48, one filled button and one text link, and a hint line with the keys (hidden on touch screens).</p>
+          <pre><code>&lt;section class="hero" data-file="README.md"&gt;
+  &lt;div class="wrap enter"&gt;
+    &lt;p class="eyebrow" style="--i: 0"&gt;~/&lt;/p&gt;
+    &lt;h1 style="--i: 1"&gt;Fewer hours at screens&lt;span class="cursor" aria-hidden="true"&gt;&lt;/span&gt;&lt;/h1&gt;
+    &lt;div class="lead" style="--i: 2"&gt;&lt;p&gt;…&lt;/p&gt;&lt;/div&gt;
+    &lt;div class="actions" style="--i: 3"&gt;&lt;a class="btn" href="…"&gt;…&lt;/a&gt;&lt;a class="more" href="…"&gt;…&lt;/a&gt;&lt;/div&gt;
+    &lt;p class="hint" style="--i: 4"&gt;Press &lt;kbd&gt;j&lt;/kbd&gt; …&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</code></pre>
+        </section>
+
+        <section data-file="heads.md">
+          <h2 id="heads">Page heads</h2>
+          <p>An index page opens with <code>.pagetop</code> (centred) holding an eyebrow and a <code>.pagehead</code> with its title and lead. A reading page opens with a <code>header</code> inside <code>.reading</code>: eyebrow, title, <code>.summary</code> and <code>.meta</code>. <code>.back</code> holds mono links up the tree.</p>
+        </section>
+
+        <section data-file="phones.md">
+          <h2 id="phones">Phones</h2>
+          <p>Below 60rem the rail waits behind the corner's menu button and opens above it as a sheet. The column takes the full width. The home link moves into the page as <code>.me</code>: the photo 4rem square with the name under it, centred over centred heads and on the column's edge over an article. Stacked buttons share one width below 40rem. Nothing overflows at 320px.</p>
+        </section>
+
+        <section data-file="edges.md">
+          <h2 id="edges">Edge lines</h2>
+          <p>Every layout sits on a few shared edges. Check them with a gridlines pass after any layout change.</p>
+          <div class="table-scroll">
+            <table class="table">
+              <thead><tr><th>Container</th><th>Text line</th><th>Box line</th></tr></thead>
+              <tbody>
+                <tr><td class="mono">.wrap</td><td>the wrap's edge</td><td>the wrap's edge</td></tr>
+                <tr><td class="mono">.reading, .writeup</td><td>the column's edge</td><td>the column's edge</td></tr>
+                <tr><td>Tiles: <span class="mono">.card .sheet .pager a .numbered li .list</span></td><td>1.5rem in from the tile's edge</td><td>—</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul>
+            <li>Boxes that hold content (images, diagrams, cards, the pager, code) start on the box line, the same as the text. They never hang into the gutter.</li>
+            <li>Rows of buttons start on the box line and wrap. Below 40rem they stack and share one width.</li>
+            <li>Tiles use 18px, small boxes 10px, buttons and the corner capsule are fully round.</li>
+            <li>Prose headings take 1rem under and 4rem over. Section headings take 1.5rem under and at least 2.5rem over.</li>
+          </ul>
+        </section>
+      </article>

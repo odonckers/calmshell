@@ -1,0 +1,66 @@
+<!-- title: Theming · file: theming.md · icon: clock · summary: Turn any pair of terminal themes into Calmshell's colours, then check contrast in both schemes. -->
+      <article class="reading docs">
+        <header>
+          <p class="eyebrow">~/theming/</p>
+          <h1>Theming</h1>
+          <p class="summary">Calmshell takes its colours from a pair of terminal themes, one light and one dark. Swap in any pair: map its roles to the tokens and every component follows.</p>
+        </header>
+
+        <section data-file="roles.md">
+          <h2 id="roles">Map the roles</h2>
+          <p>Write the two themes as JSON, role for role. Only <code>background</code>, <code>text</code>, <code>textSecondary</code> and <code>accent</code> are required; the rest are derived when left out.</p>
+          <pre><code>{
+  "name": "My themes",
+  "light": { "background": "#f2f2f0", "sidebar": "#e8e8e6", "raised": "#e8e8e6", "border": "#e3e3e1",
+             "borderStrong": "#cdcdcb", "text": "#333331", "textSecondary": "#656563",
+             "accent": "#b13e2c", "cursor": "#b3402e", "selection": "#ddddd6" },
+  "dark":  { "background": "#161616", "text": "#d6d2cc", "textSecondary": "#93908c", "accent": "#ea6947" }
+}</code></pre>
+          <div class="table-scroll">
+            <table class="table">
+              <thead><tr><th>Theme role</th><th>Token</th></tr></thead>
+              <tbody>
+                <tr><td>background</td><td class="mono">--color-paper</td></tr>
+                <tr><td>sidebar</td><td class="mono">--color-paper-2</td></tr>
+                <tr><td>raised surface</td><td class="mono">--color-tile</td></tr>
+                <tr><td>border</td><td class="mono">--color-tile-2 (hover)</td></tr>
+                <tr><td>border, strong</td><td class="mono">--color-rule</td></tr>
+                <tr><td>text</td><td class="mono">--color-ink</td></tr>
+                <tr><td>secondary text</td><td class="mono">--color-ink-3, and ink-2 between the two</td></tr>
+                <tr><td>accent</td><td class="mono">--color-accent</td></tr>
+                <tr><td>cursor</td><td class="mono">--color-action, --color-focus</td></tr>
+                <tr><td>selection</td><td class="mono">--color-select</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section data-file="generate.md">
+          <h2 id="generate">Make the tokens</h2>
+          <pre><code>npx calmshell-theme my-themes.json &gt; theme.css</code></pre>
+          <p>Load <code>theme.css</code> after <code>calmshell.css</code>. The command checks contrast as it writes; when a pair falls short it lists it and exits 1. Nudge that colour a step darker or lighter and run it again. The default pair is in <code>themes/newsprint-fog-charcoal-atelier.json</code>.</p>
+        </section>
+
+        <section data-file="check.md">
+          <h2 id="check">Check contrast</h2>
+          <pre><code>npx calmshell-contrast node_modules/calmshell/css/tokens.css theme.css --all</code></pre>
+          <p>It checks every ink against every ground it sits on, hover fills and the deep ground included, in light and dark. Text needs 4.5:1; the focus ring and the action colour need 3:1. See the <a href="tokens.html#contrast">full table</a>.</p>
+        </section>
+
+        <section data-file="by-hand.md">
+          <h2 id="by-hand">By hand</h2>
+          <p>Override any token in your own CSS. Outside a layer, it wins:</p>
+          <pre><code>:root {
+  --color-accent: light-dark(#2f5c9e, #8fb3ea);
+  --color-action: light-dark(#2f5c9e, #8fb3ea);
+  --color-focus: var(--color-action);
+}</code></pre>
+          <p>Keep one accent. Keep the two faces, the radius scale and the easing; those are what make it Calmshell.</p>
+        </section>
+
+        <section data-file="scheme.md">
+          <h2 id="scheme">Light, dark and auto</h2>
+          <p>The page follows the system scheme. <code>:theme dark</code> in the command line sets and saves a choice; <code>applyScheme()</code> does the same from code. Both set <code>color-scheme</code> on the root, which flips every <code>light-dark()</code> token at once.</p>
+          <p>Try it: <kbd>:</kbd> then <code>theme dark</code>.</p>
+        </section>
+      </article>
