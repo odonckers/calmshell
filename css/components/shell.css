@@ -33,8 +33,8 @@
   .rail-name img { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 1; border-radius: var(--radius); box-shadow: var(--edge); }
   .rail-name span::after { content: "_"; color: var(--color-accent); }
   /* Off-site links: marks only, after a hairline. */
-  .rail .elsewhere { display: flex; gap: var(--space-2xs); margin-block-start: var(--space-2xs); padding-block-start: var(--space-xs); padding-inline: var(--space-2xs); border-block-start: 1px solid var(--color-hair); }
-  .rail .elsewhere a { justify-content: center; min-inline-size: 2.25rem; padding: 0; }
+  .rail .elsewhere { display: flex; gap: var(--space-2xs); margin-block-start: var(--space-2xs); padding-block-start: var(--space-xs); padding-inline: 0; border-block-start: 1px solid var(--color-hair); }
+  .rail .elsewhere a { justify-content: center; min-inline-size: 2.5rem; padding: 0; }
   .rail .elsewhere .icon svg { inline-size: 15px; block-size: 15px; }
 
   /* The home link in the page flow, for phones: the photo with the name under it. */
@@ -137,7 +137,7 @@
 
   /* ---------- dialogs and menus: a sheet over a soft scrim ---------- */
   dialog.sheet-dialog { inline-size: min(100% - 2 * var(--gutter), 32rem); padding: var(--space-xl) var(--space-lg) var(--space-lg); border: 0; border-radius: var(--radius-lg); background: var(--color-sheet); backdrop-filter: saturate(1.8) blur(30px); -webkit-backdrop-filter: saturate(1.8) blur(30px); box-shadow: var(--lift); color: var(--color-ink); }
-  dialog.sheet-dialog::backdrop { background: rgb(22 22 22 / 0.25); }
+  dialog.sheet-dialog::backdrop { background: var(--color-scrim); }
   dialog.sheet-dialog[open] { animation: cs-rise var(--dur-short) var(--ease-out); }
   dialog.sheet-dialog > * + * { margin-block-start: var(--space-md); }
   dialog.sheet-dialog h2 { font-size: 1.5rem; }

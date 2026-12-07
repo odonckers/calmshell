@@ -30,3 +30,11 @@ Set 2026-12-06 by Claude, at Owen's request, in the spacing audit.
 ## Measured and accepted
 
 Ragged-right text and the second column of two-column grids (`.numbered`, `.list.split`, `.keys`) show as leading or trailing misses in the probe. Both are intended: the second column has its own line at the grid's column start.
+- The rail's name sits about 2px left of the item text, and its icons about 1px off the label's centre. Both are glyph side-bearings, not padding. Measured 2026-12-07.
+- Centred sections (the home page) centre their intro and their action; a code tile or key list inside one stays left-aligned and caps at 44rem.
+
+## Calmshell docs site, 2026-12-07
+
+- Every rail icon, the GitHub link included, shares one centre line (52px at 1440 wide). The links row lost its side padding to get there.
+- Docs pages: the title starts 100px down, the column is 832px wide at 1440, sections sit 64px apart, and every block inside a section sits 16px below the one before. Same on all seven pages.
+- Numbered tiles take `.four` when there are seven, so the home rules read four then three instead of three, three, one. In two columns a lone last tile takes the full row.

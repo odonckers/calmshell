@@ -27,7 +27,7 @@
   .btn.quiet { border-color: transparent; background: var(--color-hair); color: var(--color-ink); }
   .btn.quiet:hover { background: var(--color-tile-2); }
   .btn.small { min-block-size: 2.25rem; padding-inline: var(--space-md); font-size: var(--text-sm); }
-  .btn:disabled, .btn[aria-disabled="true"] { opacity: 0.45; pointer-events: none; }
+  .btn:disabled, .btn[aria-disabled="true"] { border-color: transparent; background: var(--color-tile-2); color: var(--color-ink-3); cursor: not-allowed; filter: none; }
 
   /* "Learn more ›": a link with a chevron that leans forward on hover. */
   .more { display: inline-flex; align-items: center; gap: 0.3em; padding-block: var(--space-xs); font-size: var(--text-body); }
@@ -52,7 +52,7 @@
   .state.danger { background: var(--color-danger-wash); color: var(--color-danger); }
 
   /* A segmented control: radio buttons in a capsule. */
-  .segmented { display: inline-flex; gap: 2px; padding: 3px; margin: 0; border: 0; border-radius: var(--radius-pill); background: var(--color-hair); }
+  .segmented { display: inline-flex; gap: 2px; padding: var(--space-2xs); margin: 0; border: 0; border-radius: var(--radius-pill); background: var(--color-hair); }
   .segmented legend { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
   .segmented label { position: relative; display: grid; place-items: center; min-block-size: 2.25rem; padding-inline: var(--space-md); border-radius: var(--radius-pill); color: var(--color-ink-2); font-size: var(--text-sm); cursor: pointer; transition: background-color var(--dur-short) var(--ease), color var(--dur-short) var(--ease); }
   .segmented input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
