@@ -144,7 +144,7 @@ The [docs site](https://calmshell.odonckers.dev) is built with Calmshell, and sh
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). `npm ci`, then `npm test` runs every check: contrast, the token audit, types, unit tests, the docs build, and Playwright with axe.
+See [CONTRIBUTING.md](CONTRIBUTING.md). `npm ci`, then `npm test` runs every check: the design lint, contrast, the token audit, types, unit tests, the docs build, and Playwright with axe.
 
 ## Credits
 

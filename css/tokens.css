@@ -45,6 +45,7 @@
     --color-glass: light-dark(rgb(242 242 240 / 0.8), rgb(22 22 22 / 0.8)); /* rail and corner, with a 20px blur */
     --color-sheet: light-dark(rgb(247 247 245 / 0.95), rgb(38 38 38 / 0.95)); /* command line, menus, dialogs */
     --glass-blur: saturate(1.8) blur(20px);
+    --color-scrim: rgb(22 22 22 / 0.25); /* behind a modal dialog */
     --shadow-float: rgb(22 22 22 / 0.2);
     --shadow-lift: rgb(22 22 22 / 0.25);
     --edge: 0 0 0 1px var(--color-hair); /* a hairline drawn as a shadow, where two tiles touch */
@@ -73,7 +74,9 @@
 
     /* Type: one sans, one mono */
     --font-sans: "Inter Variable", "Inter", system-ui, -apple-system, sans-serif;
-    --font-mono: "Commit Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    /* The outlier face: Commit Mono is the terminal layer (eyebrows, keys, meta, the corner). */
+    --font-outlier: "Commit Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --font-mono: var(--font-outlier);
     --font-display: var(--font-sans);
     --font-body: var(--font-sans);
 

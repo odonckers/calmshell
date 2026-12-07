@@ -60,7 +60,8 @@
     "check:types": "tsc -p tsconfig.json",
     "test:unit": "node --test tests/unit/*.test.mjs",
     "test:browser": "playwright test",
-    "test": "npm run check:contrast && npm run check:tokens && npm run check:types && npm run test:unit && npm run build && npm run test:browser",
+    "lint:design": "node scripts/design-lint.mjs",
+    "test": "npm run lint:design && npm run check:contrast && npm run check:tokens && npm run check:types && npm run test:unit && npm run build && npm run test:browser",
     "changelog": "git-cliff -o CHANGELOG.md"
   },
   "peerDependencies": {

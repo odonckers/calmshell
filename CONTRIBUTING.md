@@ -13,7 +13,7 @@ npm ci
 npm test
 ```
 
-`npm test` runs the contrast check, the token audit, the type check, the unit tests, the docs build, and Playwright with axe in Chromium. If Playwright can't download its browser, set `CHROMIUM_PATH` to a Chromium already on your machine.
+`npm test` runs the design lint, the contrast check, the token audit, the type check, the unit tests, the docs build, and Playwright with axe in Chromium. If Playwright can't download its browser, set `CHROMIUM_PATH` to a Chromium already on your machine.
 
 ## Making a change
 

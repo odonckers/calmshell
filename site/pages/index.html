@@ -4,7 +4,7 @@
           <p class="eyebrow" style="--i: 0">~/calmshell/</p>
           <h1 style="--i: 1">Calm pages, a terminal underneath<span class="cursor" aria-hidden="true"></span></h1>
           <div class="lead" style="--i: 2">
-            <p>Calmshell is a design system for sites that read like a calm product page and drive like an editor. Bright grounds, soft tiles, one accent. Under them, file paths, a block cursor and a <kbd>:</kbd> prompt.</p>
+            <p>Calmshell is a design system for sites that read like a product page and drive like an editor. Bright grounds and one accent. Under them, file paths, a block cursor and a <kbd>:</kbd> prompt.</p>
           </div>
           <div class="actions" style="--i: 3">
             <a class="btn" href="start.html">Get started</a>
@@ -19,8 +19,8 @@
           <div class="wrap">
             <p class="eyebrow">~/rules/</p>
             <h2>Seven rules hold it together</h2>
-            <p class="intro">The page reads as a calm product page first. The terminal shows only where the machine is part of the story.</p>
-            <ol class="numbered block">
+            <p class="intro">The page reads as a product page first. The terminal shows only where the machine is part of the story.</p>
+            <ol class="numbered four block">
               <li><h3>One accent</h3><p>Links, the filled button and the cursor use it. Nothing else does.</p></li>
               <li><h3>One sans, one mono</h3><p>The sans carries every headline and paragraph. The mono marks the terminal layer only.</p></li>
               <li><h3>Tiles, not boxes</h3><p>A fill and a large radius, no border. A hairline shadow stands in where two tiles touch.</p></li>
@@ -36,7 +36,7 @@
           <div class="wrap">
             <p class="eyebrow">~/box/</p>
             <h2>What comes in the box</h2>
-            <ul class="cards block">
+            <ul class="cards two block">
               <li class="card"><div class="body"><p class="meta">css/</p><h3><a href="tokens.html">Tokens and CSS</a></h3><p class="summary">Colours in light and dark from a pair of terminal themes, one type scale, space, radius and motion. Components in cascade layers, so your CSS always wins.</p></div></li>
               <li class="card"><div class="body"><p class="meta">js/shell.js</p><h3><a href="shell.html">The shell</a></h3><p class="summary">Neovim keys, a Spotlight-style command line with matches and Tab completion, the corner capsule and the phone menu. One import, no build.</p></div></li>
               <li class="card"><div class="body"><p class="meta">scripts/</p><h3><a href="theming.html">Theming and contrast</a></h3><p class="summary">Turn any pair of terminal themes into tokens, then check every ink on every ground in both schemes.</p></div></li>
@@ -49,8 +49,8 @@
           <div class="wrap">
             <p class="eyebrow">~/install/</p>
             <h2>Two lines to start</h2>
-            <div class="say"><p>Link the stylesheet, start the shell, and mark each section with the file it stands for.</p></div>
-            <pre class="block mono" style="text-align: start; padding: var(--space-lg); border-radius: var(--radius-lg); background: var(--tile); overflow-x: auto; font-size: var(--text-sm);"><code>npm install github:odonckers/calmshell
+            <div class="say"><p>Link the stylesheet and start the shell. Then name each section after the file it stands for.</p></div>
+            <pre class="block code-tile"><code>npm install github:odonckers/calmshell
 
 import "calmshell";                      // css/calmshell.css
 import "calmshell/css/fonts.css";        // Inter and Commit Mono, with a bundler
@@ -60,7 +60,7 @@ startShell({ targets: { home: "/", journal: "/journal/" } });</code></pre>
           </div>
         </section>
 
-        <section class="section screen" id="keys" data-file="keys.md">
+        <section class="section screen centred" id="keys" data-file="keys.md">
           <div class="wrap">
             <p class="eyebrow">~/keys/</p>
             <h2>Drive it like the editor</h2>

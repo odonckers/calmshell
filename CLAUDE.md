@@ -12,8 +12,9 @@ Calmshell is a design system: CSS tokens and components, a keyboard shell in pla
 
 ## Commands
 
-- `npm ci`, then `npm test` runs everything: contrast, token audit, types, unit tests, the site build and Playwright with axe.
+- `npm ci`, then `npm test` runs everything: the design lint, contrast, token audit, types, unit tests, the site build and Playwright with axe.
 - Browser tests need Chromium. If Playwright can't download its own, point `CHROMIUM_PATH` at one on the machine.
+- Design skills from the dev repo live in `.claude/skills/` (see its README). `npm run lint:design` runs the Hallmark slop lint over the bundled CSS; a waiver needs the token it cites.
 - `npm run build && npm run serve` previews at http://127.0.0.1:4173/.
 
 ## Rules

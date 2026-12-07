@@ -1,3 +1,9 @@
+/* Hallmark · v2.0.0 · theme: custom (Calmshell, docs/calmshell.md) · idea: "a calm, bright page with a terminal living inside it: Apple's restraint, a Neovim user's keys" · vibe: "airy, fog-grey tiles, one rust accent, mono where the machine shows through" · taste: taste/apple-developer (extract-taste canvas) · paper: Rex themes, Newsprint Fog #f2f2f0 by day and Charcoal Atelier #161616 by night · faces: Inter Variable with optical sizes (display, body), Commit Mono (terminal layer: eyebrows, keys, meta, the corner) · hero: a centred headline with a block cursor, centred in the room beside the rail · posture: light/sans-led/one accent · signature: file-path eyebrows, a glass rail down the left, the scroll position and : in the corner, a Spotlight-style command line · copy: plain, no invented figures */
+/* Hallmark · critique · P4 a toolkit for calm pages that drive like an editor · O4 every page works from the keys · C4 one sans, one mono, one rust · M4 one entrance, one cursor that stops after five blinks · I4 the keys work, ⌘K and : open the command line · S4 the docs site is built with the toolkit */
+/* Hallmark · waive 64 · --font-outlier is Commit Mono · eyebrows, tags, meta, captions, table heads and callout labels are the terminal layer, on purpose */
+/* Hallmark · dismissed F7 · tiles are the one surface (rule 3): one recipe for every container is the point */
+/* Hallmark · dismissed F4 · .btn.quiet is a hairline fill and the corner's : is a round key, not filled primaries */
+
 /* Calmshell: the calm of a product page, with a terminal underneath.
    Everything sits in the calmshell layer, so your own unlayered CSS always wins.
    Fonts load separately: css/fonts.css with a bundler, or your own @font-face rules. */

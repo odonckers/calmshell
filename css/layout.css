@@ -29,6 +29,8 @@
   .section.screen { display: flex; flex-direction: column; justify-content: center; min-block-size: 100svh; }
   .section.centred > .wrap > :is(.eyebrow, h2, .say, .intro, .actions) { margin-inline: auto; text-align: center; justify-content: center; }
   .section.centred > .wrap > h2 { max-inline-size: 20ch; }
+  .section.centred > .wrap > .say > * { margin-inline: auto; }
+  .section.centred > .wrap > :is(.keys, pre) { max-inline-size: 44rem; margin-inline: auto; text-align: start; }
 
   .intro { max-inline-size: 52ch; font-size: var(--text-lead); line-height: 1.38; color: var(--color-ink-2); }
   .say > * { max-inline-size: 48ch; }
