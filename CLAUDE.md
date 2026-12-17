@@ -1,5 +1,7 @@
 # CLAUDE.md: calmshell
 
+Follow [odonckers/conventions](https://github.com/odonckers/conventions) for the rules every odonckers repository shares. This file adds only this project's own.
+
 Calmshell is a design system: CSS tokens and components, a keyboard shell in plain JS, tools for theming, contrast and link-preview cards, and a docs site built with itself. Read `docs/calmshell.md` for the rules before changing how anything looks. CONTRIBUTING.md is the human-facing version of these rules and wins if the two disagree.
 
 ## Layout
